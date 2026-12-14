@@ -15,9 +15,57 @@ MODELS_DIR = Path("models")
 EVAL_DIR = Path("evaluations")
 VIS_DIR = Path("visualizations")
 
+PRESETS: Dict[str, Dict[str, object]] = {
+    "Custom / Default": {
+        "age": 39,
+        "education_num": 10,
+        "hours_per_week": 40,
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "workclass": "Private",
+        "education": "Some-college",
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Craft-repair",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "native_country": "United-States",
+    },
+    "Contoh Profil Cenderung >50K": {
+        "age": 48,
+        "education_num": 14,
+        "hours_per_week": 50,
+        "capital_gain": 7688,
+        "capital_loss": 0,
+        "workclass": "Private",
+        "education": "Masters",
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "native_country": "United-States",
+    },
+    "Contoh Profil Cenderung <=50K": {
+        "age": 23,
+        "education_num": 9,
+        "hours_per_week": 35,
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "workclass": "Private",
+        "education": "HS-grad",
+        "marital_status": "Never-married",
+        "occupation": "Other-service",
+        "relationship": "Own-child",
+        "race": "White",
+        "sex": "Female",
+        "native_country": "United-States",
+    },
+}
+
 
 st.set_page_config(
-    page_title="Adult Census Income — Klasifikasi Pendapatan",
+    page_title="Adult Census Income — ML Dashboard",
     page_icon="📊",
     layout="wide",
 )
@@ -57,15 +105,76 @@ def load_reference_options(raw_columns: List[str]) -> Dict[str, List[str]]:
     return options
 
 
+@st.cache_data
+def load_metrics_table() -> pd.DataFrame | None:
+    metrics_csv = EVAL_DIR / "ringkasan_metrik.csv"
+    if metrics_csv.exists():
+        return pd.read_csv(metrics_csv)
+    return None
+
+
 def build_input_dataframe(raw_columns: List[str], values: Dict[str, object]) -> pd.DataFrame:
     row = {col: values.get(col, np.nan) for col in raw_columns}
     df = pd.DataFrame([row])
     return clean_string_columns(df)
 
 
+def get_top_features(model: object, feature_names: List[str], top_n: int = 10) -> pd.DataFrame | None:
+    if not feature_names:
+        return None
+    if hasattr(model, "feature_importances_"):
+        importances = np.asarray(model.feature_importances_, dtype=float)
+    elif hasattr(model, "coef_"):
+        importances = np.abs(np.asarray(model.coef_, dtype=float)).ravel()
+    else:
+        return None
+
+    if len(importances) != len(feature_names):
+        return None
+
+    df_imp = pd.DataFrame({"feature": feature_names, "importance": importances})
+    return df_imp.sort_values("importance", ascending=False).head(top_n).reset_index(drop=True)
+
+
+def apply_preset(preset_name: str, options_map: Dict[str, List[str]]) -> None:
+    vals = PRESETS[preset_name]
+    st.session_state["inp_age"] = int(vals["age"])
+    st.session_state["inp_education_num"] = int(vals["education_num"])
+    st.session_state["inp_hours_per_week"] = int(vals["hours_per_week"])
+    st.session_state["inp_capital_gain"] = int(vals["capital_gain"])
+    st.session_state["inp_capital_loss"] = int(vals["capital_loss"])
+
+    cat_keys = [
+        ("inp_workclass", "workclass"),
+        ("inp_education", "education"),
+        ("inp_marital_status", "marital_status"),
+        ("inp_occupation", "occupation"),
+        ("inp_relationship", "relationship"),
+        ("inp_race", "race"),
+        ("inp_sex", "sex"),
+        ("inp_native_country", "native_country"),
+    ]
+    for state_key, col_name in cat_keys:
+        target_val = str(vals[col_name])
+        choices = options_map.get(col_name)
+        if choices:
+            st.session_state[state_key] = target_val if target_val in choices else choices[0]
+        else:
+            st.session_state[state_key] = target_val
+
+
+def ensure_session_initialized(options_map: Dict[str, List[str]]) -> None:
+    if "active_preset" not in st.session_state:
+        st.session_state["active_preset"] = "Custom / Default"
+        apply_preset("Custom / Default", options_map)
+
+
 def main() -> None:
     st.title("📊 Klasifikasi Pendapatan Adult Census Income")
-    st.caption("Aplikasi interaktif berbasis Machine Learning (`<=50K` vs `>50K`)")
+    st.caption(
+        "Aplikasi web end-to-end (EDA, Preprocessing bebas data leakage, "
+        "Pemodelan, Evaluasi Metrik, dan Prediksi Interaktif)"
+    )
 
     preprocessor, metadata, models = load_artifacts()
     if preprocessor is None or metadata is None or not models:
@@ -76,7 +185,21 @@ def main() -> None:
         return
 
     raw_columns: List[str] = metadata.get("raw_columns", [])
+    feature_names: List[str] = list(metadata.get("feature_names", []))
     options_map = load_reference_options(raw_columns)
+    metrics_df = load_metrics_table()
+    ensure_session_initialized(options_map)
+
+    kpi1, kpi2, kpi3, kpi4 = st.columns(4)
+    kpi1.metric("Jumlah Model", f"{len(models)} Model")
+    kpi2.metric("Fitur Terproses", f"{len(feature_names) or 104} Fitur")
+    if metrics_df is not None and not metrics_df.empty:
+        best_row = metrics_df.iloc[0]
+        kpi3.metric("Model F1 Terbaik", str(best_row["model"]))
+        kpi4.metric("F1 / ROC-AUC", f"{best_row['f1_score']:.4f} / {best_row['roc_auc']:.4f}")
+    else:
+        kpi3.metric("Model Default", "gradient_boosting")
+        kpi4.metric("Evaluasi", "Jalankan evaluasi.py")
 
     with st.sidebar:
         st.header("Pengaturan Model")
@@ -84,12 +207,24 @@ def main() -> None:
         default_idx = model_keys.index("gradient_boosting") if "gradient_boosting" in model_keys else 0
         selected_model_name = st.selectbox("Pilih Model", options=model_keys, index=default_idx)
         threshold = st.slider(
-            "Threshold Probabilitas Kelas `>50K`",
+            "Threshold Probabilitas Kelas >50K",
             min_value=0.10,
             max_value=0.90,
             value=0.50,
             step=0.05,
         )
+
+        st.divider()
+        st.subheader("Preset Profil Uji")
+        chosen_preset = st.selectbox(
+            "Pilih Skenario Input",
+            options=list(PRESETS.keys()),
+            key="active_preset",
+            on_change=lambda: apply_preset(st.session_state["active_preset"], options_map),
+        )
+        if st.button("Terapkan Ulang Preset"):
+            apply_preset(chosen_preset, options_map)
+            st.rerun()
 
     tab_pred, tab_eval, tab_eda = st.tabs(
         ["🔮 Prediksi Pendapatan", "📈 Evaluasi Model", "🖼️ Visualisasi EDA"]
@@ -100,49 +235,50 @@ def main() -> None:
         col1, col2, col3 = st.columns(3)
 
         with col1:
-            age = st.number_input("Usia (`age`)", min_value=17, max_value=90, value=39, step=1)
+            age = st.number_input("Usia (`age`)", min_value=17, max_value=90, step=1, key="inp_age")
             education_num = st.number_input(
-                "Lama Pendidikan (`education_num`)", min_value=1, max_value=16, value=10, step=1
+                "Lama Pendidikan (`education_num`)", min_value=1, max_value=16, step=1, key="inp_education_num"
             )
             hours_per_week = st.number_input(
-                "Jam Kerja / Minggu (`hours_per_week`)", min_value=1, max_value=99, value=40, step=1
+                "Jam Kerja / Minggu (`hours_per_week`)", min_value=1, max_value=99, step=1, key="inp_hours_per_week"
             )
             capital_gain = st.number_input(
-                "Capital Gain (`capital_gain`)", min_value=0, max_value=99999, value=0, step=100
+                "Capital Gain (`capital_gain`)", min_value=0, max_value=99999, step=100, key="inp_capital_gain"
             )
             capital_loss = st.number_input(
-                "Capital Loss (`capital_loss`)", min_value=0, max_value=4356, value=0, step=50
+                "Capital Loss (`capital_loss`)", min_value=0, max_value=4356, step=50, key="inp_capital_loss"
             )
 
-        def cat_select(label: str, col_name: str, fallback: List[str], default_val: str | None = None):
+        def cat_select(label: str, col_name: str, fallback: List[str], state_key: str):
             choices = options_map.get(col_name) or fallback
-            idx = choices.index(default_val) if default_val in choices else 0
-            return st.selectbox(label, options=choices, index=idx)
+            if st.session_state.get(state_key) not in choices:
+                st.session_state[state_key] = choices[0]
+            return st.selectbox(label, options=choices, key=state_key)
 
         with col2:
             workclass = cat_select(
                 "Jenis Pekerjaan (`workclass`)",
                 "workclass",
                 ["Private", "Self-emp-not-inc", "Local-gov", "State-gov", "Self-emp-inc", "Federal-gov"],
-                "Private",
+                "inp_workclass",
             )
             education = cat_select(
                 "Jenjang Pendidikan (`education`)",
                 "education",
                 ["HS-grad", "Some-college", "Bachelors", "Masters", "Assoc-voc", "Doctorate"],
-                "Bachelors",
+                "inp_education",
             )
             marital_status = cat_select(
                 "Status Pernikahan (`marital_status`)",
                 "marital_status",
                 ["Married-civ-spouse", "Never-married", "Divorced", "Separated", "Widowed"],
-                "Married-civ-spouse",
+                "inp_marital_status",
             )
             occupation = cat_select(
                 "Bidang Pekerjaan (`occupation`)",
                 "occupation",
                 ["Prof-specialty", "Craft-repair", "Exec-managerial", "Adm-clerical", "Sales", "Other-service"],
-                "Prof-specialty",
+                "inp_occupation",
             )
 
         with col3:
@@ -150,25 +286,25 @@ def main() -> None:
                 "Hubungan Keluarga (`relationship`)",
                 "relationship",
                 ["Husband", "Not-in-family", "Own-child", "Unmarried", "Wife", "Other-relative"],
-                "Husband",
+                "inp_relationship",
             )
             race = cat_select(
                 "Ras (`race`)",
                 "race",
                 ["White", "Black", "Asian-Pac-Islander", "Amer-Indian-Eskimo", "Other"],
-                "White",
+                "inp_race",
             )
             sex = cat_select(
                 "Jenis Kelamin (`sex`)",
                 "sex",
                 ["Male", "Female"],
-                "Male",
+                "inp_sex",
             )
             native_country = cat_select(
                 "Negara Asal (`native_country`)",
                 "native_country",
                 ["United-States", "Mexico", "Philippines", "Germany", "Canada", "India"],
-                "United-States",
+                "inp_native_country",
             )
 
         if st.button("Prediksi Pendapatan", type="primary"):
@@ -198,21 +334,36 @@ def main() -> None:
                 pred_label = int(model.predict(X_proc)[0])
                 proba_pos = float(pred_label)
 
+            proba_neg = 1.0 - proba_pos
             st.divider()
-            res_col1, res_col2 = st.columns(2)
-            label_text = ">50K (Pendapatan Tinggi)" if pred_label == 1 else "<=50K (Pendapatan Menengah/Rendah)"
+            res_col1, res_col2, res_col3 = st.columns(3)
+            label_text = ">50K" if pred_label == 1 else "<=50K"
             with res_col1:
                 st.metric("Hasil Prediksi", label_text)
             with res_col2:
                 st.metric("Probabilitas `>50K`", f"{proba_pos * 100:.2f}%")
+            with res_col3:
+                st.metric("Probabilitas `<=50K`", f"{proba_neg * 100:.2f}%")
+
+            st.progress(
+                min(max(proba_pos, 0.0), 1.0),
+                text=f"Probabilitas `>50K`: {proba_pos * 100:.2f}% (Threshold: {threshold:.2f})",
+            )
+
+            with st.expander("Ringkasan Input"):
+                st.dataframe(pd.DataFrame([input_values]), use_container_width=True)
 
     with tab_eval:
         st.subheader("Ringkasan Metrik Evaluasi")
-        metrics_csv = EVAL_DIR / "ringkasan_metrik.csv"
-        if metrics_csv.exists():
-            st.dataframe(pd.read_csv(metrics_csv), use_container_width=True)
+        if metrics_df is not None:
+            st.dataframe(metrics_df, use_container_width=True)
         else:
             st.info("File `evaluations/ringkasan_metrik.csv` belum ditemukan. Jalankan `python evaluasi.py`.")
+
+        top_feat_df = get_top_features(models[selected_model_name], feature_names, top_n=10)
+        if top_feat_df is not None:
+            st.subheader(f"Top 10 Fitur Berpengaruh — `{selected_model_name}`")
+            st.bar_chart(top_feat_df.set_index("feature")["importance"])
 
         img_cols = st.columns(2)
         cm_img = EVAL_DIR / "confusion_matrices.png"
@@ -230,7 +381,16 @@ def main() -> None:
                 st.code(report_txt.read_text(encoding="utf-8"), language="text")
 
     with tab_eda:
-        st.subheader("Grafik Eksplorasi Data (EDA)")
+        st.subheader("Catatan Utama EDA & Preprocessing")
+        st.markdown(
+            """
+            * **Ketidakseimbangan kelas:** `<=50K` (~75,92%) vs `>50K` (~24,08%), sehingga evaluasi memprioritaskan F1-score, Precision, Recall, Confusion Matrix, dan ROC-AUC.
+            * **Outlier:** Nilai ekstrem pada `capital_gain` (`99.999`) dan `capital_loss` (`4.356`) dipertahankan dan diproses lewat imputasi median serta `ColumnTransformer`.
+            * **Duplikat:** Duplikat pada data *train* dihapus saat *preprocessing*, sementara data *test* resmi tetap dipertahankan.
+            """
+        )
+
+        st.subheader("Grafik EDA")
         if VIS_DIR.exists():
             images = sorted(VIS_DIR.glob("*.png"))
             if images:
