@@ -115,6 +115,14 @@ def inject_custom_css() -> None:
                 color: #0f172a !important;
             }
 
+            [data-testid="stWidgetLabel"] code {
+                background-color: #e2e8f0 !important;
+                color: #0f172a !important;
+                -webkit-text-fill-color: #0f172a !important;
+                padding: 0.1rem 0.35rem;
+                border-radius: 5px;
+            }
+
             /* Sidebar gradasi emerald-mint ke warm sand */
             [data-testid="stSidebar"] {
                 background: linear-gradient(180deg, #d1fae5 0%, #e7f6f0 52%, #fef3c7 100%) !important;
@@ -694,18 +702,18 @@ def render_prediksi(
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        st.number_input("Usia (`age`)", min_value=17, max_value=90, step=1, key="inp_age")
+        st.number_input("Usia (age)", min_value=17, max_value=90, step=1, key="inp_age")
         st.number_input(
-            "Lama Pendidikan (`education_num`)", min_value=1, max_value=16, step=1, key="inp_education_num"
+            "Lama Pendidikan (education_num)", min_value=1, max_value=16, step=1, key="inp_education_num"
         )
         st.number_input(
-            "Jam Kerja / Minggu (`hours_per_week`)", min_value=1, max_value=99, step=1, key="inp_hours_per_week"
+            "Jam Kerja / Minggu (hours_per_week)", min_value=1, max_value=99, step=1, key="inp_hours_per_week"
         )
         st.number_input(
-            "Capital Gain (`capital_gain`)", min_value=0, max_value=99999, step=100, key="inp_capital_gain"
+            "Capital Gain (capital_gain)", min_value=0, max_value=99999, step=100, key="inp_capital_gain"
         )
         st.number_input(
-            "Capital Loss (`capital_loss`)", min_value=0, max_value=4356, step=50, key="inp_capital_loss"
+            "Capital Loss (capital_loss)", min_value=0, max_value=4356, step=50, key="inp_capital_loss"
         )
 
     def cat_select(label: str, col_name: str, fallback: List[str], state_key: str):
@@ -716,25 +724,25 @@ def render_prediksi(
 
     with col2:
         cat_select(
-            "Jenis Pekerjaan (`workclass`)",
+            "Jenis Pekerjaan (workclass)",
             "workclass",
             ["Private", "Self-emp-not-inc", "Local-gov", "State-gov", "Self-emp-inc", "Federal-gov"],
             "inp_workclass",
         )
         cat_select(
-            "Jenjang Pendidikan (`education`)",
+            "Jenjang Pendidikan (education)",
             "education",
             ["HS-grad", "Some-college", "Bachelors", "Masters", "Assoc-voc", "Doctorate"],
             "inp_education",
         )
         cat_select(
-            "Status Pernikahan (`marital_status`)",
+            "Status Pernikahan (marital_status)",
             "marital_status",
             ["Married-civ-spouse", "Never-married", "Divorced", "Separated", "Widowed"],
             "inp_marital_status",
         )
         cat_select(
-            "Bidang Pekerjaan (`occupation`)",
+            "Bidang Pekerjaan (occupation)",
             "occupation",
             ["Prof-specialty", "Craft-repair", "Exec-managerial", "Adm-clerical", "Sales", "Other-service"],
             "inp_occupation",
@@ -742,25 +750,25 @@ def render_prediksi(
 
     with col3:
         cat_select(
-            "Hubungan Keluarga (`relationship`)",
+            "Hubungan Keluarga (relationship)",
             "relationship",
             ["Husband", "Not-in-family", "Own-child", "Unmarried", "Wife", "Other-relative"],
             "inp_relationship",
         )
         cat_select(
-            "Ras (`race`)",
+            "Ras (race)",
             "race",
             ["White", "Black", "Asian-Pac-Islander", "Amer-Indian-Eskimo", "Other"],
             "inp_race",
         )
         cat_select(
-            "Jenis Kelamin (`sex`)",
+            "Jenis Kelamin (sex)",
             "sex",
             ["Male", "Female"],
             "inp_sex",
         )
         cat_select(
-            "Negara Asal (`native_country`)",
+            "Negara Asal (native_country)",
             "native_country",
             ["United-States", "Mexico", "Philippines", "Germany", "Canada", "India"],
             "inp_native_country",
