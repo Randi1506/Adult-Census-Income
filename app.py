@@ -15,6 +15,16 @@ MODELS_DIR = Path("models")
 EVAL_DIR = Path("evaluations")
 VIS_DIR = Path("visualizations")
 
+JUDUL_PROYEK = "Klasifikasi Pendapatan (Adult Census Income)"
+SUBJUDUL_SINGKAT = (
+    "Tugas Machine Learning: EDA, Preprocessing bebas data leakage, "
+    "perbandingan model klasifikasi (<=50K vs >50K), evaluasi metrik, dan aplikasi web interaktif."
+)
+PENYUSUN: List[str] = [
+    "Nuriyandi Darmawan (241011402413)",
+    "Dudi (241011401778)",
+]
+
 PRESETS: Dict[str, Dict[str, object]] = {
     "Custom / Default": {
         "age": 39,
@@ -63,12 +73,212 @@ PRESETS: Dict[str, Dict[str, object]] = {
     },
 }
 
+NAV_ITEMS = [
+    ("Pengantar", "Beranda"),
+    ("Pengantar", "EDA & Preprocessing"),
+    ("Model & Evaluasi", "Pemodelan & Evaluasi"),
+    ("Penerapan", "Prediksi Pendapatan"),
+]
+
 
 st.set_page_config(
-    page_title="Adult Census Income — ML Dashboard",
-    page_icon="📊",
+    page_title="Klasifikasi Pendapatan • Streamlit",
+    page_icon="💹",
     layout="wide",
+    initial_sidebar_state="expanded",
 )
+
+
+def inject_custom_css() -> None:
+    st.markdown(
+        """
+        <style>
+            /* Background utama dengan gradasi multi-layer yang jelas namun tetap cerah */
+            [data-testid="stAppViewContainer"] {
+                background:
+                    radial-gradient(circle at 8% 10%, rgba(16, 185, 129, 0.24) 0%, transparent 42%),
+                    radial-gradient(circle at 92% 14%, rgba(245, 158, 11, 0.24) 0%, transparent 42%),
+                    radial-gradient(circle at 50% 95%, rgba(20, 184, 166, 0.16) 0%, transparent 48%),
+                    linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 48%, #fffbeb 100%);
+                color: #0f172a;
+            }
+
+            /* Header transparan mengikuti gradasi atas */
+            [data-testid="stHeader"] {
+                background: linear-gradient(90deg, rgba(209, 250, 229, 0.75) 0%, rgba(254, 243, 199, 0.75) 100%);
+                backdrop-filter: blur(10px);
+            }
+
+            /* Background sidebar dengan gradasi emerald ke warm amber */
+            [data-testid="stSidebar"] {
+                background: linear-gradient(180deg, #d1fae5 0%, #e6f7f1 48%, #fef3c7 100%);
+                border-right: 1px solid rgba(5, 150, 105, 0.20);
+            }
+
+            [data-testid="stSidebar"] > div:first-child {
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+            }
+
+            /* Banner hero dengan gradasi Emerald -> Teal -> Amber Gold */
+            .hero-banner {
+                background:
+                    radial-gradient(circle at 15% 20%, rgba(167, 243, 208, 0.28) 0%, transparent 40%),
+                    radial-gradient(circle at 90% 80%, rgba(253, 230, 138, 0.30) 0%, transparent 45%),
+                    linear-gradient(115deg, #047857 0%, #0d9488 52%, #d97706 100%);
+                border: 1px solid rgba(255, 255, 255, 0.55);
+                padding: 1.8rem 2.15rem;
+                border-radius: 16px;
+                color: #ffffff;
+                margin-bottom: 0.85rem;
+                box-shadow: 0 12px 28px rgba(13, 148, 136, 0.22);
+            }
+            .hero-tag {
+                display: inline-block;
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0%, rgba(254, 240, 138, 0.30) 100%);
+                border: 1px solid rgba(255, 255, 255, 0.5);
+                color: #ffffff;
+                font-size: 0.75rem;
+                font-weight: 700;
+                padding: 0.22rem 0.72rem;
+                border-radius: 999px;
+                margin-bottom: 0.7rem;
+                letter-spacing: 0.04em;
+            }
+            .hero-banner h1 {
+                margin: 0 0 0.45rem 0;
+                font-size: 2.08rem;
+                font-weight: 700;
+                color: #ffffff;
+            }
+            .hero-banner p {
+                margin: 0;
+                font-size: 0.96rem;
+                color: #f0fdf4;
+                line-height: 1.55;
+            }
+            .credit-line {
+                font-size: 0.86rem;
+                color: #334155;
+                margin-bottom: 1.15rem;
+                padding-left: 0.2rem;
+            }
+
+            /* Kartu KPI dengan gradasi lembut */
+            [data-testid="stMetric"] {
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(236, 253, 245, 0.85) 100%);
+                border: 1px solid rgba(16, 185, 129, 0.24);
+                border-radius: 14px;
+                padding: 0.95rem 1.1rem;
+                box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+            }
+            [data-testid="stMetricLabel"] {
+                color: #475569;
+            }
+            [data-testid="stMetricValue"] {
+                color: #064e3b;
+            }
+
+            /* Kartu alur proyek dengan gradasi emerald-amber halus */
+            .info-card {
+                background: linear-gradient(150deg, rgba(255, 255, 255, 0.94) 0%, rgba(209, 250, 229, 0.55) 65%, rgba(254, 243, 199, 0.55) 100%);
+                border: 1px solid rgba(13, 148, 136, 0.26);
+                border-radius: 14px;
+                padding: 1.05rem 1.2rem;
+                height: 100%;
+                box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+                transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            }
+            .info-card:hover {
+                transform: translateY(-2px);
+                border-color: #059669;
+                box-shadow: 0 10px 22px rgba(5, 150, 105, 0.14);
+            }
+            .info-card h4 {
+                margin: 0 0 0.45rem 0;
+                font-size: 1rem;
+                color: #047857;
+            }
+            .info-card p {
+                margin: 0;
+                font-size: 0.88rem;
+                color: #1e293b;
+                line-height: 1.5;
+            }
+
+            /* Kotak highlight tantangan dataset dengan gradasi amber ke putih */
+            .alert-box {
+                background: linear-gradient(110deg, rgba(254, 243, 199, 0.92) 0%, rgba(255, 251, 235, 0.92) 52%, rgba(236, 253, 245, 0.85) 100%);
+                border: 1px solid rgba(217, 119, 6, 0.34);
+                border-left: 5px solid #d97706;
+                border-radius: 14px;
+                padding: 1.15rem 1.4rem;
+                margin: 1rem 0 1.45rem 0;
+                box-shadow: 0 6px 18px rgba(217, 119, 6, 0.09);
+            }
+            .alert-box .alert-title {
+                font-size: 0.78rem;
+                font-weight: 700;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: #b45309;
+                margin-bottom: 0.4rem;
+            }
+            .alert-box p {
+                margin: 0;
+                font-size: 0.95rem;
+                color: #0f172a;
+                line-height: 1.55;
+            }
+
+            /* Styling input & dropdown */
+            [data-baseweb="select"] > div,
+            [data-testid="stNumberInput"] input {
+                background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+                border-color: rgba(13, 148, 136, 0.28) !important;
+                color: #0f172a !important;
+            }
+
+            /* Expander */
+            [data-testid="stExpander"] {
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 253, 250, 0.85) 100%);
+                border: 1px solid rgba(13, 148, 136, 0.22);
+                border-radius: 13px;
+            }
+
+            /* Tombol utama dengan gradasi emerald ke teal */
+            .stButton > button[kind="primary"] {
+                background: linear-gradient(120deg, #059669 0%, #0d9488 100%);
+                border: 1px solid rgba(255, 255, 255, 0.35);
+                color: #ffffff;
+                font-weight: 600;
+                box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+            }
+            .stButton > button[kind="primary"]:hover {
+                background: linear-gradient(120deg, #047857 0%, #0f766e 55%, #d97706 100%);
+                border-color: #fef08a;
+            }
+
+            /* Footer penyusun di bagian kiri bawah sidebar */
+            .sidebar-footer {
+                margin-top: auto;
+                padding-top: 1rem;
+                border-top: 1px solid rgba(5, 150, 105, 0.22);
+                font-size: 0.82rem;
+                color: #334155;
+                line-height: 1.45;
+            }
+            .sidebar-footer strong {
+                color: #b45309;
+                display: block;
+                margin-top: 0.45rem;
+                margin-bottom: 0.2rem;
+            }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 @st.cache_resource
@@ -164,17 +374,346 @@ def apply_preset(preset_name: str, options_map: Dict[str, List[str]]) -> None:
 
 
 def ensure_session_initialized(options_map: Dict[str, List[str]]) -> None:
+    if "active_page" not in st.session_state:
+        st.session_state["active_page"] = "Beranda"
     if "active_preset" not in st.session_state:
         st.session_state["active_preset"] = "Custom / Default"
         apply_preset("Custom / Default", options_map)
 
 
-def main() -> None:
-    st.title("📊 Klasifikasi Pendapatan Adult Census Income")
-    st.caption(
-        "Aplikasi web end-to-end (EDA, Preprocessing bebas data leakage, "
-        "Pemodelan, Evaluasi Metrik, dan Prediksi Interaktif)"
+def render_sidebar(models: Dict[str, object], options_map: Dict[str, List[str]]) -> tuple[str, float]:
+    with st.sidebar:
+        current_group = None
+        for group_label, page_name in NAV_ITEMS:
+            if group_label != current_group:
+                st.caption(group_label)
+                current_group = group_label
+            is_selected = st.session_state["active_page"] == page_name
+            if st.button(
+                page_name,
+                key=f"nav_{page_name}",
+                use_container_width=True,
+                type="primary" if is_selected else "secondary",
+            ):
+                st.session_state["active_page"] = page_name
+                st.rerun()
+
+        st.divider()
+        model_keys = list(models.keys()) if models else ["gradient_boosting"]
+        default_idx = model_keys.index("gradient_boosting") if "gradient_boosting" in model_keys else 0
+        selected_model_name = st.selectbox("Model Klasifikasi", options=model_keys, index=default_idx)
+        threshold = st.slider(
+            "Threshold Kelas >50K",
+            min_value=0.10,
+            max_value=0.90,
+            value=0.50,
+            step=0.05,
+        )
+
+        if st.session_state["active_page"] == "Prediksi Pendapatan":
+            st.selectbox(
+                "Preset Profil Uji",
+                options=list(PRESETS.keys()),
+                key="active_preset",
+                on_change=lambda: apply_preset(st.session_state["active_preset"], options_map),
+            )
+
+        penyusun_html = "<br>".join(PENYUSUN)
+        st.markdown(
+            f"""
+            <div class="sidebar-footer">
+                <div>Tugas Machine Learning<br>Klasifikasi Pendapatan — Dataset Adult Census Income</div>
+                <strong>Disusun oleh</strong>
+                <div>{penyusun_html}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    return selected_model_name, threshold
+
+
+def render_hero(metrics_df: pd.DataFrame | None, num_features: int) -> None:
+    st.markdown(
+        f"""
+        <div class="hero-banner">
+            <div class="hero-tag">INCOME CLASSIFICATION • &lt;=50K VS &gt;50K</div>
+            <h1>{JUDUL_PROYEK}</h1>
+            <p>{SUBJUDUL_SINGKAT}</p>
+        </div>
+        <div class="credit-line">Disusun oleh: {", ".join(PENYUSUN)}</div>
+        """,
+        unsafe_allow_html=True,
     )
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Sampel Train (Bersih)", "32.537")
+    k2.metric("Sampel Test Resmi", "16.281")
+    k3.metric("Fitur Terproses", f"{num_features}")
+    if metrics_df is not None and not metrics_df.empty:
+        best = metrics_df.iloc[0]
+        k4.metric("F1 / AUC Terbaik", f"{best['f1_score']:.4f} / {best['roc_auc']:.4f}")
+    else:
+        k4.metric("Rasio Kelas Train", "75,9% : 24,1%")
+
+
+def render_beranda(metrics_df: pd.DataFrame | None, num_features: int) -> None:
+    render_hero(metrics_df, num_features)
+
+    st.subheader("Tentang Proyek")
+    st.write(
+        "Aplikasi ini merangkum alur pengerjaan Machine Learning pada dataset **Adult Census Income** "
+        "mulai dari eksplorasi data (EDA), pembersihan & transformasi fitur tanpa *data leakage* "
+        "menggunakan `Pipeline` dan `ColumnTransformer`, perbandingan model klasifikasi (`<=50K` vs `>50K`), "
+        "evaluasi metrik, hingga simulasi prediksi interaktif."
+    )
+
+    st.markdown(
+        """
+        <div class="alert-box">
+            <div class="alert-title">Tantangan Utama Dataset</div>
+            <p>
+                Distribusi kelas pada dataset tidak seimbang (<strong>&lt;=50K</strong> sekitar 75,92% dan
+                <strong>&gt;50K</strong> sekitar 24,08%), disertai nilai ekstrem pada <code>capital_gain</code>
+                (maksimum 99.999) dan <code>capital_loss</code> (maksimum 4.356). Karena itu, evaluasi tidak
+                cukup mengandalkan akurasi saja, melainkan mempertimbangkan <strong>F1-score, Precision, Recall,
+                Confusion Matrix, dan ROC-AUC</strong>.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.subheader("Alur Proyek")
+    c1, c2, c3, c4 = st.columns(4)
+    with c1:
+        st.markdown(
+            """
+            <div class="info-card">
+                <h4>1. Dataset & EDA</h4>
+                <p>Pemeriksaan struktur data, statistik deskriptif, distribusi kelas, missing value, dan 8 grafik eksplorasi.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with c2:
+        st.markdown(
+            """
+            <div class="info-card">
+                <h4>2. Preprocessing</h4>
+                <p>Pembersihan duplikat train, imputasi median/modus, scaling, dan one-hot encoding tanpa data leakage.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with c3:
+        st.markdown(
+            """
+            <div class="info-card">
+                <h4>3. Pemodelan & Evaluasi</h4>
+                <p>Pelatihan Logistic Regression, Decision Tree, Random Forest, dan Gradient Boosting beserta metrik lengkap.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with c4:
+        st.markdown(
+            """
+            <div class="info-card">
+                <h4>4. Aplikasi & Deploy</h4>
+                <p>Antarmuka interaktif berbasis Streamlit yang terhubung ke GitHub dan Streamlit Community Cloud.</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+
+def render_eda_preprocessing() -> None:
+    st.title("Eksplorasi Data (EDA) & Preprocessing")
+    st.caption("Ringkasan temuan eksplorasi data, strategi penanganan data, dan visualisasi EDA")
+
+    st.markdown(
+        """
+- **Ketidakseimbangan kelas:** Kelas `<=50K` (~75,92%) mendominasi dibanding `>50K` (~24,08%).
+- **Nilai ekstrem (`outlier`):** `capital_gain` hingga `99.999` dan `capital_loss` hingga `4.356` dipertahankan tanpa penghapusan sembarangan serta diproses lewat `SimpleImputer(strategy="median")` dan `ColumnTransformer`.
+- **Duplikat & pemisahan data:** Duplikat pada data *train* dibersihkan (`32.561` menjadi `32.537` baris), sementara data *test* (`16.281` baris) dipertahankan untuk evaluasi yang adil.
+        """
+    )
+
+    st.subheader("Visualisasi EDA")
+    if VIS_DIR.exists():
+        images = sorted(VIS_DIR.glob("*.png"))
+        if images:
+            for i in range(0, len(images), 2):
+                cols = st.columns(2)
+                for j, img_path in enumerate(images[i : i + 2]):
+                    with cols[j]:
+                        st.image(str(img_path), caption=img_path.name, use_container_width=True)
+        else:
+            st.info("Belum ada file `.png` di folder `visualizations/`.")
+    else:
+        st.info("Folder `visualizations/` belum ditemukan.")
+
+
+def render_evaluasi(models: Dict[str, object], feature_names: List[str], selected_model_name: str) -> None:
+    st.title("Pemodelan & Evaluasi Model")
+    st.caption("Perbandingan kinerja model klasifikasi pada data uji (16.281 baris)")
+
+    metrics_df = load_metrics_table()
+    if metrics_df is not None:
+        st.dataframe(metrics_df, use_container_width=True)
+    else:
+        st.info("File `evaluations/ringkasan_metrik.csv` belum ditemukan. Jalankan `python evaluasi.py`.")
+
+    if selected_model_name in models:
+        top_feat_df = get_top_features(models[selected_model_name], feature_names, top_n=10)
+        if top_feat_df is not None:
+            st.subheader(f"Top 10 Fitur Berpengaruh — `{selected_model_name}`")
+            st.bar_chart(top_feat_df.set_index("feature")["importance"], color="#059669")
+
+    img_cols = st.columns(2)
+    cm_img = EVAL_DIR / "confusion_matrices.png"
+    roc_img = EVAL_DIR / "roc_curves.png"
+    if cm_img.exists():
+        with img_cols[0]:
+            st.image(str(cm_img), caption="Confusion Matrix", use_container_width=True)
+    if roc_img.exists():
+        with img_cols[1]:
+            st.image(str(roc_img), caption="ROC Curve", use_container_width=True)
+
+    report_txt = EVAL_DIR / "classification_report.txt"
+    if report_txt.exists():
+        with st.expander("Lihat Classification Report Lengkap"):
+            st.code(report_txt.read_text(encoding="utf-8"), language="text")
+
+
+def render_prediksi(
+    preprocessor: object,
+    models: Dict[str, object],
+    raw_columns: List[str],
+    options_map: Dict[str, List[str]],
+    selected_model_name: str,
+    threshold: float,
+) -> None:
+    st.title("Prediksi Pendapatan Individu")
+    st.caption(f"Model aktif: `{selected_model_name}` | Threshold kelas `>50K`: `{threshold:.2f}`")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.number_input("Usia (`age`)", min_value=17, max_value=90, step=1, key="inp_age")
+        st.number_input(
+            "Lama Pendidikan (`education_num`)", min_value=1, max_value=16, step=1, key="inp_education_num"
+        )
+        st.number_input(
+            "Jam Kerja / Minggu (`hours_per_week`)", min_value=1, max_value=99, step=1, key="inp_hours_per_week"
+        )
+        st.number_input(
+            "Capital Gain (`capital_gain`)", min_value=0, max_value=99999, step=100, key="inp_capital_gain"
+        )
+        st.number_input(
+            "Capital Loss (`capital_loss`)", min_value=0, max_value=4356, step=50, key="inp_capital_loss"
+        )
+
+    def cat_select(label: str, col_name: str, fallback: List[str], state_key: str):
+        choices = options_map.get(col_name) or fallback
+        if st.session_state.get(state_key) not in choices:
+            st.session_state[state_key] = choices[0]
+        return st.selectbox(label, options=choices, key=state_key)
+
+    with col2:
+        cat_select(
+            "Jenis Pekerjaan (`workclass`)",
+            "workclass",
+            ["Private", "Self-emp-not-inc", "Local-gov", "State-gov", "Self-emp-inc", "Federal-gov"],
+            "inp_workclass",
+        )
+        cat_select(
+            "Jenjang Pendidikan (`education`)",
+            "education",
+            ["HS-grad", "Some-college", "Bachelors", "Masters", "Assoc-voc", "Doctorate"],
+            "inp_education",
+        )
+        cat_select(
+            "Status Pernikahan (`marital_status`)",
+            "marital_status",
+            ["Married-civ-spouse", "Never-married", "Divorced", "Separated", "Widowed"],
+            "inp_marital_status",
+        )
+        cat_select(
+            "Bidang Pekerjaan (`occupation`)",
+            "occupation",
+            ["Prof-specialty", "Craft-repair", "Exec-managerial", "Adm-clerical", "Sales", "Other-service"],
+            "inp_occupation",
+        )
+
+    with col3:
+        cat_select(
+            "Hubungan Keluarga (`relationship`)",
+            "relationship",
+            ["Husband", "Not-in-family", "Own-child", "Unmarried", "Wife", "Other-relative"],
+            "inp_relationship",
+        )
+        cat_select(
+            "Ras (`race`)",
+            "race",
+            ["White", "Black", "Asian-Pac-Islander", "Amer-Indian-Eskimo", "Other"],
+            "inp_race",
+        )
+        cat_select(
+            "Jenis Kelamin (`sex`)",
+            "sex",
+            ["Male", "Female"],
+            "inp_sex",
+        )
+        cat_select(
+            "Negara Asal (`native_country`)",
+            "native_country",
+            ["United-States", "Mexico", "Philippines", "Germany", "Canada", "India"],
+            "inp_native_country",
+        )
+
+    if st.button("Prediksi Pendapatan", type="primary"):
+        input_values = {
+            "age": st.session_state["inp_age"],
+            "education_num": st.session_state["inp_education_num"],
+            "hours_per_week": st.session_state["inp_hours_per_week"],
+            "capital_gain": st.session_state["inp_capital_gain"],
+            "capital_loss": st.session_state["inp_capital_loss"],
+            "workclass": st.session_state["inp_workclass"],
+            "education": st.session_state["inp_education"],
+            "marital_status": st.session_state["inp_marital_status"],
+            "occupation": st.session_state["inp_occupation"],
+            "relationship": st.session_state["inp_relationship"],
+            "race": st.session_state["inp_race"],
+            "sex": st.session_state["inp_sex"],
+            "native_country": st.session_state["inp_native_country"],
+        }
+        input_df = build_input_dataframe(raw_columns, input_values)
+        X_proc = preprocessor.transform(input_df)
+        model = models[selected_model_name]
+
+        if hasattr(model, "predict_proba"):
+            proba_pos = float(model.predict_proba(X_proc)[0, 1])
+            pred_label = 1 if proba_pos >= threshold else 0
+        else:
+            pred_label = int(model.predict(X_proc)[0])
+            proba_pos = float(pred_label)
+
+        proba_neg = 1.0 - proba_pos
+        st.divider()
+        r1, r2, r3 = st.columns(3)
+        r1.metric("Hasil Prediksi", ">50K" if pred_label == 1 else "<=50K")
+        r2.metric("Probabilitas `>50K`", f"{proba_pos * 100:.2f}%")
+        r3.metric("Probabilitas `<=50K`", f"{proba_neg * 100:.2f}%")
+        st.progress(
+            min(max(proba_pos, 0.0), 1.0),
+            text=f"Probabilitas `>50K`: {proba_pos * 100:.2f}% (Threshold: {threshold:.2f})",
+        )
+
+
+def main() -> None:
+    inject_custom_css()
 
     preprocessor, metadata, models = load_artifacts()
     if preprocessor is None or metadata is None or not models:
@@ -190,219 +729,24 @@ def main() -> None:
     metrics_df = load_metrics_table()
     ensure_session_initialized(options_map)
 
-    kpi1, kpi2, kpi3, kpi4 = st.columns(4)
-    kpi1.metric("Jumlah Model", f"{len(models)} Model")
-    kpi2.metric("Fitur Terproses", f"{len(feature_names) or 104} Fitur")
-    if metrics_df is not None and not metrics_df.empty:
-        best_row = metrics_df.iloc[0]
-        kpi3.metric("Model F1 Terbaik", str(best_row["model"]))
-        kpi4.metric("F1 / ROC-AUC", f"{best_row['f1_score']:.4f} / {best_row['roc_auc']:.4f}")
-    else:
-        kpi3.metric("Model Default", "gradient_boosting")
-        kpi4.metric("Evaluasi", "Jalankan evaluasi.py")
+    selected_model_name, threshold = render_sidebar(models, options_map)
+    page = st.session_state["active_page"]
 
-    with st.sidebar:
-        st.header("Pengaturan Model")
-        model_keys = list(models.keys())
-        default_idx = model_keys.index("gradient_boosting") if "gradient_boosting" in model_keys else 0
-        selected_model_name = st.selectbox("Pilih Model", options=model_keys, index=default_idx)
-        threshold = st.slider(
-            "Threshold Probabilitas Kelas >50K",
-            min_value=0.10,
-            max_value=0.90,
-            value=0.50,
-            step=0.05,
+    if page == "Beranda":
+        render_beranda(metrics_df, len(feature_names) or 104)
+    elif page == "EDA & Preprocessing":
+        render_eda_preprocessing()
+    elif page == "Pemodelan & Evaluasi":
+        render_evaluasi(models, feature_names, selected_model_name)
+    elif page == "Prediksi Pendapatan":
+        render_prediksi(
+            preprocessor=preprocessor,
+            models=models,
+            raw_columns=raw_columns,
+            options_map=options_map,
+            selected_model_name=selected_model_name,
+            threshold=threshold,
         )
-
-        st.divider()
-        st.subheader("Preset Profil Uji")
-        chosen_preset = st.selectbox(
-            "Pilih Skenario Input",
-            options=list(PRESETS.keys()),
-            key="active_preset",
-            on_change=lambda: apply_preset(st.session_state["active_preset"], options_map),
-        )
-        if st.button("Terapkan Ulang Preset"):
-            apply_preset(chosen_preset, options_map)
-            st.rerun()
-
-    tab_pred, tab_eval, tab_eda = st.tabs(
-        ["🔮 Prediksi Pendapatan", "📈 Evaluasi Model", "🖼️ Visualisasi EDA"]
-    )
-
-    with tab_pred:
-        st.subheader("Input Data Individu")
-        col1, col2, col3 = st.columns(3)
-
-        with col1:
-            age = st.number_input("Usia (`age`)", min_value=17, max_value=90, step=1, key="inp_age")
-            education_num = st.number_input(
-                "Lama Pendidikan (`education_num`)", min_value=1, max_value=16, step=1, key="inp_education_num"
-            )
-            hours_per_week = st.number_input(
-                "Jam Kerja / Minggu (`hours_per_week`)", min_value=1, max_value=99, step=1, key="inp_hours_per_week"
-            )
-            capital_gain = st.number_input(
-                "Capital Gain (`capital_gain`)", min_value=0, max_value=99999, step=100, key="inp_capital_gain"
-            )
-            capital_loss = st.number_input(
-                "Capital Loss (`capital_loss`)", min_value=0, max_value=4356, step=50, key="inp_capital_loss"
-            )
-
-        def cat_select(label: str, col_name: str, fallback: List[str], state_key: str):
-            choices = options_map.get(col_name) or fallback
-            if st.session_state.get(state_key) not in choices:
-                st.session_state[state_key] = choices[0]
-            return st.selectbox(label, options=choices, key=state_key)
-
-        with col2:
-            workclass = cat_select(
-                "Jenis Pekerjaan (`workclass`)",
-                "workclass",
-                ["Private", "Self-emp-not-inc", "Local-gov", "State-gov", "Self-emp-inc", "Federal-gov"],
-                "inp_workclass",
-            )
-            education = cat_select(
-                "Jenjang Pendidikan (`education`)",
-                "education",
-                ["HS-grad", "Some-college", "Bachelors", "Masters", "Assoc-voc", "Doctorate"],
-                "inp_education",
-            )
-            marital_status = cat_select(
-                "Status Pernikahan (`marital_status`)",
-                "marital_status",
-                ["Married-civ-spouse", "Never-married", "Divorced", "Separated", "Widowed"],
-                "inp_marital_status",
-            )
-            occupation = cat_select(
-                "Bidang Pekerjaan (`occupation`)",
-                "occupation",
-                ["Prof-specialty", "Craft-repair", "Exec-managerial", "Adm-clerical", "Sales", "Other-service"],
-                "inp_occupation",
-            )
-
-        with col3:
-            relationship = cat_select(
-                "Hubungan Keluarga (`relationship`)",
-                "relationship",
-                ["Husband", "Not-in-family", "Own-child", "Unmarried", "Wife", "Other-relative"],
-                "inp_relationship",
-            )
-            race = cat_select(
-                "Ras (`race`)",
-                "race",
-                ["White", "Black", "Asian-Pac-Islander", "Amer-Indian-Eskimo", "Other"],
-                "inp_race",
-            )
-            sex = cat_select(
-                "Jenis Kelamin (`sex`)",
-                "sex",
-                ["Male", "Female"],
-                "inp_sex",
-            )
-            native_country = cat_select(
-                "Negara Asal (`native_country`)",
-                "native_country",
-                ["United-States", "Mexico", "Philippines", "Germany", "Canada", "India"],
-                "inp_native_country",
-            )
-
-        if st.button("Prediksi Pendapatan", type="primary"):
-            input_values = {
-                "age": age,
-                "education_num": education_num,
-                "hours_per_week": hours_per_week,
-                "capital_gain": capital_gain,
-                "capital_loss": capital_loss,
-                "workclass": workclass,
-                "education": education,
-                "marital_status": marital_status,
-                "occupation": occupation,
-                "relationship": relationship,
-                "race": race,
-                "sex": sex,
-                "native_country": native_country,
-            }
-            input_df = build_input_dataframe(raw_columns, input_values)
-            X_proc = preprocessor.transform(input_df)
-            model = models[selected_model_name]
-
-            if hasattr(model, "predict_proba"):
-                proba_pos = float(model.predict_proba(X_proc)[0, 1])
-                pred_label = 1 if proba_pos >= threshold else 0
-            else:
-                pred_label = int(model.predict(X_proc)[0])
-                proba_pos = float(pred_label)
-
-            proba_neg = 1.0 - proba_pos
-            st.divider()
-            res_col1, res_col2, res_col3 = st.columns(3)
-            label_text = ">50K" if pred_label == 1 else "<=50K"
-            with res_col1:
-                st.metric("Hasil Prediksi", label_text)
-            with res_col2:
-                st.metric("Probabilitas `>50K`", f"{proba_pos * 100:.2f}%")
-            with res_col3:
-                st.metric("Probabilitas `<=50K`", f"{proba_neg * 100:.2f}%")
-
-            st.progress(
-                min(max(proba_pos, 0.0), 1.0),
-                text=f"Probabilitas `>50K`: {proba_pos * 100:.2f}% (Threshold: {threshold:.2f})",
-            )
-
-            with st.expander("Ringkasan Input"):
-                st.dataframe(pd.DataFrame([input_values]), use_container_width=True)
-
-    with tab_eval:
-        st.subheader("Ringkasan Metrik Evaluasi")
-        if metrics_df is not None:
-            st.dataframe(metrics_df, use_container_width=True)
-        else:
-            st.info("File `evaluations/ringkasan_metrik.csv` belum ditemukan. Jalankan `python evaluasi.py`.")
-
-        top_feat_df = get_top_features(models[selected_model_name], feature_names, top_n=10)
-        if top_feat_df is not None:
-            st.subheader(f"Top 10 Fitur Berpengaruh — `{selected_model_name}`")
-            st.bar_chart(top_feat_df.set_index("feature")["importance"])
-
-        img_cols = st.columns(2)
-        cm_img = EVAL_DIR / "confusion_matrices.png"
-        roc_img = EVAL_DIR / "roc_curves.png"
-        if cm_img.exists():
-            with img_cols[0]:
-                st.image(str(cm_img), caption="Confusion Matrix", use_container_width=True)
-        if roc_img.exists():
-            with img_cols[1]:
-                st.image(str(roc_img), caption="ROC Curve", use_container_width=True)
-
-        report_txt = EVAL_DIR / "classification_report.txt"
-        if report_txt.exists():
-            with st.expander("Lihat Classification Report Lengkap"):
-                st.code(report_txt.read_text(encoding="utf-8"), language="text")
-
-    with tab_eda:
-        st.subheader("Catatan Utama EDA & Preprocessing")
-        st.markdown(
-            """
-            * **Ketidakseimbangan kelas:** `<=50K` (~75,92%) vs `>50K` (~24,08%), sehingga evaluasi memprioritaskan F1-score, Precision, Recall, Confusion Matrix, dan ROC-AUC.
-            * **Outlier:** Nilai ekstrem pada `capital_gain` (`99.999`) dan `capital_loss` (`4.356`) dipertahankan dan diproses lewat imputasi median serta `ColumnTransformer`.
-            * **Duplikat:** Duplikat pada data *train* dihapus saat *preprocessing*, sementara data *test* resmi tetap dipertahankan.
-            """
-        )
-
-        st.subheader("Grafik EDA")
-        if VIS_DIR.exists():
-            images = sorted(VIS_DIR.glob("*.png"))
-            if images:
-                for i in range(0, len(images), 2):
-                    cols = st.columns(2)
-                    for j, img_path in enumerate(images[i : i + 2]):
-                        with cols[j]:
-                            st.image(str(img_path), caption=img_path.name, use_container_width=True)
-            else:
-                st.info("Belum ada file `.png` di folder `visualizations/`.")
-        else:
-            st.info("Folder `visualizations/` belum ditemukan.")
 
 
 if __name__ == "__main__":

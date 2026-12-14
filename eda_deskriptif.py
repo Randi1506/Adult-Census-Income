@@ -2,10 +2,7 @@
 import pandas as pd
 from pathlib import Path
 
-# =====================================
 # 1. MEMBACA DATASET TRAINING
-# =====================================
-
 BASE_DIR = Path(__file__).resolve().parent
 DATA_FILE = BASE_DIR / "dataset" / "raw" / "adult.data"
 
@@ -34,20 +31,14 @@ df = pd.read_csv(
     na_values="?"
 )
 
-# =====================================
 # 2. STATISTIK DESKRIPTIF NUMERIK
-# =====================================
-
 print("\n========== STATISTIK NUMERIK ==========")
 
 numeric_df = df.select_dtypes(include="number")
 
 print(numeric_df.describe().round(2))
 
-# =====================================
 # 3. STATISTIK DATA KATEGORIKAL
-# =====================================
-
 print("\n========== STATISTIK KATEGORIKAL ==========")
 
 categorical_df = df.select_dtypes(
@@ -59,10 +50,7 @@ for column in categorical_df.columns:
     print("Jumlah kategori:", df[column].nunique())
     print(df[column].value_counts(dropna=False).head(10))
 
-# =====================================
 # 4. DISTRIBUSI TARGET INCOME
-# =====================================
-
 print("\n========== DISTRIBUSI INCOME ==========")
 
 income_counts = df["income"].value_counts()
@@ -78,10 +66,7 @@ income_summary = pd.DataFrame({
 
 print(income_summary)
 
-# =====================================
 # 5. PERSENTASE MISSING VALUE
-# =====================================
-
 print("\n========== MISSING VALUE ==========")
 
 missing_summary = pd.DataFrame({
@@ -93,10 +78,7 @@ missing_summary = pd.DataFrame({
 
 print(missing_summary[missing_summary["Jumlah Missing"] > 0])
 
-# =====================================
 # 6. KORELASI ANTARVARIABEL NUMERIK
-# =====================================
-
 print("\n========== KORELASI NUMERIK ==========")
 
 correlation = numeric_df.corr()

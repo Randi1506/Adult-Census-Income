@@ -4,9 +4,8 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
 
-# ==========================================
+
 # 1. PERSIAPAN DATASET DAN FOLDER
-# ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_FILE = BASE_DIR / "dataset" / "raw" / "adult.data"
@@ -46,10 +45,8 @@ print("Dataset berhasil dimuat.")
 print("Jumlah data:", df.shape)
 print("Folder penyimpanan:", OUTPUT_DIR)
 
-# ==========================================
-# 2. DISTRIBUSI KELAS PENDAPATAN
-# ==========================================
 
+# 2. DISTRIBUSI KELAS PENDAPATAN
 plt.figure(figsize=(8, 5))
 
 sns.countplot(
@@ -66,10 +63,8 @@ plt.tight_layout()
 plt.savefig(OUTPUT_DIR / "01_distribusi_income.png", dpi=300)
 plt.show()
 
-# ==========================================
-# 3. DISTRIBUSI USIA
-# ==========================================
 
+# 3. DISTRIBUSI USIA
 plt.figure(figsize=(9, 5))
 
 sns.histplot(
@@ -87,10 +82,8 @@ plt.tight_layout()
 plt.savefig(OUTPUT_DIR / "02_distribusi_usia.png", dpi=300)
 plt.show()
 
-# ==========================================
-# 4. DISTRIBUSI JAM KERJA
-# ==========================================
 
+# 4. DISTRIBUSI JAM KERJA
 plt.figure(figsize=(9, 5))
 
 sns.histplot(
@@ -108,10 +101,8 @@ plt.tight_layout()
 plt.savefig(OUTPUT_DIR / "03_distribusi_jam_kerja.png", dpi=300)
 plt.show()
 
-# ==========================================
-# 5. DISTRIBUSI TINGKAT PENDIDIKAN
-# ==========================================
 
+# 5. DISTRIBUSI TINGKAT PENDIDIKAN
 education_order = (
     df.groupby("education")["education_num"]
     .mean()
@@ -135,10 +126,8 @@ plt.tight_layout()
 plt.savefig(OUTPUT_DIR / "04_distribusi_pendidikan.png", dpi=300)
 plt.show()
 
-# ==========================================
-# 6. HUBUNGAN PENDIDIKAN DENGAN PENDAPATAN
-# ==========================================
 
+# 6. HUBUNGAN PENDIDIKAN DENGAN PENDAPATAN
 education_income = pd.crosstab(
     df["education"],
     df["income"],
@@ -163,10 +152,8 @@ plt.tight_layout()
 plt.savefig(OUTPUT_DIR / "05_pendidikan_vs_income.png", dpi=300)
 plt.show()
 
-# ==========================================
-# 7. HUBUNGAN PEKERJAAN DENGAN PENDAPATAN
-# ==========================================
 
+# 7. HUBUNGAN PEKERJAAN DENGAN PENDAPATAN
 workclass_income = pd.crosstab(
     df["workclass"],
     df["income"],
@@ -189,10 +176,8 @@ plt.tight_layout()
 plt.savefig(OUTPUT_DIR / "06_pekerjaan_vs_income.png", dpi=300)
 plt.show()
 
-# ==========================================
-# 8. HUBUNGAN USIA DENGAN PENDAPATAN
-# ==========================================
 
+# 8. HUBUNGAN USIA DENGAN PENDAPATAN
 plt.figure(figsize=(9, 5))
 
 sns.boxplot(
@@ -210,10 +195,8 @@ plt.tight_layout()
 plt.savefig(OUTPUT_DIR / "07_usia_vs_income.png", dpi=300)
 plt.show()
 
-# ==========================================
-# 9. KORELASI ANTARVARIABEL NUMERIK
-# ==========================================
 
+# 9. KORELASI ANTARVARIABEL NUMERIK
 numeric_df = df.select_dtypes(include="number")
 
 correlation = numeric_df.corr()
@@ -234,10 +217,8 @@ plt.tight_layout()
 plt.savefig(OUTPUT_DIR / "08_heatmap_korelasi.png", dpi=300)
 plt.show()
 
-# ==========================================
-# 10. MENAMPILKAN RINGKASAN
-# ==========================================
 
+# 10. MENAMPILKAN RINGKASAN
 print("\n========== EDA VISUALISASI SELESAI ==========")
 
 print("\nDaftar grafik yang berhasil disimpan:")

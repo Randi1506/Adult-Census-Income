@@ -2,20 +2,14 @@
 import pandas as pd
 from pathlib import Path
 
-# =====================================
 # 1. MENENTUKAN LOKASI DATASET
-# =====================================
-
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "dataset" / "raw"
 
 TRAIN_FILE = DATA_DIR / "adult.data"
 TEST_FILE = DATA_DIR / "adult.test"
 
-# =====================================
 # 2. NAMA KOLOM DATASET
-# =====================================
-
 columns = [
     "age",
     "workclass",
@@ -34,10 +28,7 @@ columns = [
     "income"
 ]
 
-# =====================================
 # 3. MEMBACA DATA TRAINING
-# =====================================
-
 train_df = pd.read_csv(
     TRAIN_FILE,
     names=columns,
@@ -45,10 +36,7 @@ train_df = pd.read_csv(
     na_values="?"
 )
 
-# =====================================
 # 4. MEMBACA DATA TESTING
-# =====================================
-
 test_df = pd.read_csv(
     TEST_FILE,
     names=columns,
@@ -60,10 +48,7 @@ test_df = pd.read_csv(
 # Menghapus tanda titik pada label income
 test_df["income"] = test_df["income"].str.strip().str.rstrip(".")
 
-# =====================================
 # 5. MENAMPILKAN INFORMASI DATASET
-# =====================================
-
 print("\n========== DATA TRAINING ==========")
 
 print("Jumlah baris dan kolom:", train_df.shape)
