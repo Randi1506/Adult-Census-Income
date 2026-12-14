@@ -93,51 +93,67 @@ def inject_custom_css() -> None:
     st.markdown(
         """
         <style>
-            /* Background utama dengan gradasi multi-layer yang jelas namun tetap cerah */
+            /* Gradasi latar utama cerah & bersih */
             [data-testid="stAppViewContainer"] {
                 background:
-                    radial-gradient(circle at 8% 10%, rgba(16, 185, 129, 0.24) 0%, transparent 42%),
-                    radial-gradient(circle at 92% 14%, rgba(245, 158, 11, 0.24) 0%, transparent 42%),
-                    radial-gradient(circle at 50% 95%, rgba(20, 184, 166, 0.16) 0%, transparent 48%),
-                    linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 48%, #fffbeb 100%);
+                    radial-gradient(circle at 10% 8%, rgba(16, 185, 129, 0.18) 0%, transparent 42%),
+                    radial-gradient(circle at 92% 12%, rgba(245, 158, 11, 0.18) 0%, transparent 42%),
+                    linear-gradient(135deg, #ecfdf5 0%, #f4fbf8 52%, #fffbeb 100%);
                 color: #0f172a;
             }
 
-            /* Header transparan mengikuti gradasi atas */
             [data-testid="stHeader"] {
-                background: linear-gradient(90deg, rgba(209, 250, 229, 0.75) 0%, rgba(254, 243, 199, 0.75) 100%);
-                backdrop-filter: blur(10px);
+                background: rgba(244, 251, 248, 0.78);
+                backdrop-filter: blur(8px);
             }
 
-            /* Background sidebar dengan gradasi emerald ke warm amber */
+            /* Gradasi sidebar cerah dengan kontras teks yang jelas */
             [data-testid="stSidebar"] {
-                background: linear-gradient(180deg, #d1fae5 0%, #e6f7f1 48%, #fef3c7 100%);
-                border-right: 1px solid rgba(5, 150, 105, 0.20);
+                background: linear-gradient(180deg, #d8f3e6 0%, #eaf6f0 52%, #fdf3d7 100%);
+                border-right: 1px solid rgba(15, 23, 42, 0.10);
             }
 
-            [data-testid="stSidebar"] > div:first-child {
-                display: flex;
-                flex-direction: column;
-                min-height: 100vh;
+            [data-testid="stSidebar"] * {
+                color: #0f172a;
             }
 
-            /* Banner hero dengan gradasi Emerald -> Teal -> Amber Gold */
+            [data-testid="stSidebar"] .stButton > button {
+                background-color: rgba(255, 255, 255, 0.78) !important;
+                color: #0f172a !important;
+                border: 1px solid rgba(15, 23, 42, 0.14) !important;
+                font-weight: 500;
+            }
+
+            [data-testid="stSidebar"] .stButton > button:hover {
+                background-color: #ffffff !important;
+                color: #047857 !important;
+                border-color: #059669 !important;
+            }
+
+            [data-testid="stSidebar"] .stButton > button[kind="primary"],
+            [data-testid="stSidebar"] .stButton > button[kind="primary"]:hover {
+                background: linear-gradient(120deg, #059669 0%, #0d9488 100%) !important;
+                color: #ffffff !important;
+                border-color: #047857 !important;
+                font-weight: 600;
+            }
+
+            /* Banner hero gradasi Emerald -> Teal -> Amber */
             .hero-banner {
                 background:
-                    radial-gradient(circle at 15% 20%, rgba(167, 243, 208, 0.28) 0%, transparent 40%),
-                    radial-gradient(circle at 90% 80%, rgba(253, 230, 138, 0.30) 0%, transparent 45%),
-                    linear-gradient(115deg, #047857 0%, #0d9488 52%, #d97706 100%);
-                border: 1px solid rgba(255, 255, 255, 0.55);
-                padding: 1.8rem 2.15rem;
+                    radial-gradient(circle at 92% 20%, rgba(254, 240, 138, 0.25) 0%, transparent 42%),
+                    linear-gradient(120deg, #047857 0%, #0d9488 55%, #d97706 100%);
+                border: 1px solid rgba(255, 255, 255, 0.45);
+                padding: 1.75rem 2.1rem;
                 border-radius: 16px;
                 color: #ffffff;
                 margin-bottom: 0.85rem;
-                box-shadow: 0 12px 28px rgba(13, 148, 136, 0.22);
+                box-shadow: 0 10px 24px rgba(13, 148, 136, 0.18);
             }
             .hero-tag {
                 display: inline-block;
-                background: linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0%, rgba(254, 240, 138, 0.30) 100%);
-                border: 1px solid rgba(255, 255, 255, 0.5);
+                background: rgba(255, 255, 255, 0.20);
+                border: 1px solid rgba(255, 255, 255, 0.45);
                 color: #ffffff;
                 font-size: 0.75rem;
                 font-weight: 700;
@@ -148,7 +164,7 @@ def inject_custom_css() -> None:
             }
             .hero-banner h1 {
                 margin: 0 0 0.45rem 0;
-                font-size: 2.08rem;
+                font-size: 2.05rem;
                 font-weight: 700;
                 color: #ffffff;
             }
@@ -165,13 +181,13 @@ def inject_custom_css() -> None:
                 padding-left: 0.2rem;
             }
 
-            /* Kartu KPI dengan gradasi lembut */
+            /* Kartu KPI */
             [data-testid="stMetric"] {
-                background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(236, 253, 245, 0.85) 100%);
-                border: 1px solid rgba(16, 185, 129, 0.24);
-                border-radius: 14px;
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(236, 253, 245, 0.88) 100%);
+                border: 1px solid rgba(16, 185, 129, 0.22);
+                border-radius: 13px;
                 padding: 0.95rem 1.1rem;
-                box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+                box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
             }
             [data-testid="stMetricLabel"] {
                 color: #475569;
@@ -180,20 +196,14 @@ def inject_custom_css() -> None:
                 color: #064e3b;
             }
 
-            /* Kartu alur proyek dengan gradasi emerald-amber halus */
+            /* Kartu alur proyek */
             .info-card {
-                background: linear-gradient(150deg, rgba(255, 255, 255, 0.94) 0%, rgba(209, 250, 229, 0.55) 65%, rgba(254, 243, 199, 0.55) 100%);
-                border: 1px solid rgba(13, 148, 136, 0.26);
-                border-radius: 14px;
+                background: linear-gradient(150deg, rgba(255, 255, 255, 0.95) 0%, rgba(209, 250, 229, 0.50) 65%, rgba(254, 243, 199, 0.50) 100%);
+                border: 1px solid rgba(13, 148, 136, 0.24);
+                border-radius: 13px;
                 padding: 1.05rem 1.2rem;
                 height: 100%;
-                box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-                transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-            }
-            .info-card:hover {
-                transform: translateY(-2px);
-                border-color: #059669;
-                box-shadow: 0 10px 22px rgba(5, 150, 105, 0.14);
+                box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
             }
             .info-card h4 {
                 margin: 0 0 0.45rem 0;
@@ -207,15 +217,14 @@ def inject_custom_css() -> None:
                 line-height: 1.5;
             }
 
-            /* Kotak highlight tantangan dataset dengan gradasi amber ke putih */
+            /* Kotak tantangan dataset */
             .alert-box {
-                background: linear-gradient(110deg, rgba(254, 243, 199, 0.92) 0%, rgba(255, 251, 235, 0.92) 52%, rgba(236, 253, 245, 0.85) 100%);
-                border: 1px solid rgba(217, 119, 6, 0.34);
+                background: linear-gradient(110deg, rgba(254, 243, 199, 0.92) 0%, rgba(255, 251, 235, 0.92) 55%, rgba(236, 253, 245, 0.85) 100%);
+                border: 1px solid rgba(217, 119, 6, 0.32);
                 border-left: 5px solid #d97706;
-                border-radius: 14px;
+                border-radius: 13px;
                 padding: 1.15rem 1.4rem;
                 margin: 1rem 0 1.45rem 0;
-                box-shadow: 0 6px 18px rgba(217, 119, 6, 0.09);
             }
             .alert-box .alert-title {
                 font-size: 0.78rem;
@@ -232,39 +241,23 @@ def inject_custom_css() -> None:
                 line-height: 1.55;
             }
 
-            /* Styling input & dropdown */
-            [data-baseweb="select"] > div,
-            [data-testid="stNumberInput"] input {
-                background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
-                border-color: rgba(13, 148, 136, 0.28) !important;
-                color: #0f172a !important;
-            }
-
-            /* Expander */
-            [data-testid="stExpander"] {
-                background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 253, 250, 0.85) 100%);
-                border: 1px solid rgba(13, 148, 136, 0.22);
-                border-radius: 13px;
-            }
-
-            /* Tombol utama dengan gradasi emerald ke teal */
+            /* Tombol aksi utama di halaman */
             .stButton > button[kind="primary"] {
-                background: linear-gradient(120deg, #059669 0%, #0d9488 100%);
-                border: 1px solid rgba(255, 255, 255, 0.35);
-                color: #ffffff;
+                background: linear-gradient(120deg, #059669 0%, #0d9488 100%) !important;
+                border: 1px solid #047857 !important;
+                color: #ffffff !important;
                 font-weight: 600;
-                box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
             }
             .stButton > button[kind="primary"]:hover {
-                background: linear-gradient(120deg, #047857 0%, #0f766e 55%, #d97706 100%);
-                border-color: #fef08a;
+                background: linear-gradient(120deg, #047857 0%, #0f766e 100%) !important;
+                color: #ffffff !important;
             }
 
             /* Footer penyusun di bagian kiri bawah sidebar */
             .sidebar-footer {
-                margin-top: auto;
+                margin-top: 1.5rem;
                 padding-top: 1rem;
-                border-top: 1px solid rgba(5, 150, 105, 0.22);
+                border-top: 1px solid rgba(15, 23, 42, 0.14);
                 font-size: 0.82rem;
                 color: #334155;
                 line-height: 1.45;

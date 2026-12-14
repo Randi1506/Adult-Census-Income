@@ -1,0 +1,10 @@
+mkdir .streamlit
+@'
+[theme]
+base = "light"
+primaryColor = "#059669"
+backgroundColor = "#f4fbf8"
+secondaryBackgroundColor = "#e7f4ee"
+textColor = "#0f172a"
+font = "sans serif"
+'@ | Out-File -FilePath .streamlit\config.toml -Encoding utf8
