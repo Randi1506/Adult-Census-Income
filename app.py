@@ -93,7 +93,7 @@ def inject_custom_css() -> None:
     st.markdown(
         """
         <style>
-            /* Latar belakang utama cerah dengan gradasi mint -> soft teal -> warm amber */
+            /* Background utama gradasi mint -> soft teal -> warm amber */
             [data-testid="stAppViewContainer"] {
                 background:
                     radial-gradient(circle at 8% 10%, rgba(16, 185, 129, 0.20) 0%, transparent 42%),
@@ -107,7 +107,7 @@ def inject_custom_css() -> None:
                 backdrop-filter: blur(8px);
             }
 
-            /* Paksa semua label widget & teks umum berwarna gelap jelas */
+            /* Label widget & teks umum hitam pekat */
             [data-testid="stWidgetLabel"] p,
             [data-testid="stWidgetLabel"] label,
             [data-testid="stMarkdownContainer"] p,
@@ -149,27 +149,32 @@ def inject_custom_css() -> None:
                 font-weight: 600;
             }
 
-            /* Dropdown selectbox: latar putih bersih + teks hitam pekat */
+            /* SEMUA selectbox (sidebar & halaman utama) seragam terang dengan teks hitam pekat */
+            [data-testid="stSelectbox"] div[data-baseweb="select"],
+            [data-testid="stSelectbox"] div[data-baseweb="select"] > div,
             [data-baseweb="select"] > div {
+                background: linear-gradient(180deg, #ffffff 0%, #f4fbf8 100%) !important;
                 background-color: #ffffff !important;
                 border: 1px solid rgba(5, 150, 105, 0.38) !important;
                 border-radius: 10px !important;
                 color: #0f172a !important;
             }
 
-            [data-baseweb="select"] > div > div,
-            [data-baseweb="select"] span,
-            [data-baseweb="select"] input {
-                background-color: transparent !important;
+            [data-testid="stSelectbox"] *,
+            [data-baseweb="select"] * {
                 color: #0f172a !important;
-                font-weight: 500;
+                -webkit-text-fill-color: #0f172a !important;
             }
 
+            [data-testid="stSelectbox"] svg,
             [data-baseweb="select"] svg {
                 fill: #047857 !important;
+                color: #047857 !important;
             }
 
-            /* Popover opsi dropdown */
+            /* Menu opsi dropdown yang terbuka */
+            [data-baseweb="popover"] > div,
+            [data-baseweb="popover"] ul,
             [data-baseweb="popover"] [role="listbox"] {
                 background-color: #ffffff !important;
                 border: 1px solid rgba(5, 150, 105, 0.32) !important;
@@ -179,23 +184,28 @@ def inject_custom_css() -> None:
             [data-baseweb="popover"] [role="option"] {
                 background-color: #ffffff !important;
                 color: #0f172a !important;
+                -webkit-text-fill-color: #0f172a !important;
             }
 
             [data-baseweb="popover"] [role="option"]:hover,
             [data-baseweb="popover"] [aria-selected="true"] {
-                background-color: #d1fae5 !important;
+                background: linear-gradient(90deg, #d1fae5 0%, #fef3c7 100%) !important;
                 color: #064e3b !important;
+                -webkit-text-fill-color: #064e3b !important;
             }
 
-            /* Number input: latar putih bersih + teks angka hitam pekat */
-            [data-testid="stNumberInput"] > div > div {
+            /* SEMUA number input seragam terang dengan teks hitam pekat */
+            [data-testid="stNumberInput"] > div,
+            [data-testid="stNumberInput"] > div > div,
+            [data-testid="stNumberInput"] [data-baseweb="input"] {
+                background: linear-gradient(180deg, #ffffff 0%, #f4fbf8 100%) !important;
                 background-color: #ffffff !important;
-                border: 1px solid rgba(13, 148, 136, 0.35) !important;
+                border: 1px solid rgba(5, 150, 105, 0.38) !important;
                 border-radius: 10px !important;
             }
 
             [data-testid="stNumberInput"] input {
-                background-color: #ffffff !important;
+                background-color: transparent !important;
                 color: #0f172a !important;
                 -webkit-text-fill-color: #0f172a !important;
                 font-weight: 600;
@@ -204,11 +214,16 @@ def inject_custom_css() -> None:
             [data-testid="stNumberInput"] button {
                 background-color: #ecfdf5 !important;
                 color: #047857 !important;
-                border-left: 1px solid rgba(13, 148, 136, 0.25) !important;
+                border-left: 1px solid rgba(5, 150, 105, 0.25) !important;
+            }
+
+            [data-testid="stNumberInput"] button:hover {
+                background-color: #d1fae5 !important;
             }
 
             [data-testid="stNumberInput"] button svg {
                 fill: #047857 !important;
+                color: #047857 !important;
             }
 
             /* Slider di sidebar */
@@ -326,6 +341,7 @@ def inject_custom_css() -> None:
                 background: linear-gradient(120deg, #047857 0%, #0d9488 60%, #d97706 100%) !important;
                 border: 1px solid rgba(255, 255, 255, 0.5) !important;
                 color: #ffffff !important;
+                -webkit-text-fill-color: #ffffff !important;
                 font-weight: 600;
                 border-radius: 10px !important;
             }
