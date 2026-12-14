@@ -1,0 +1,5 @@
+model,accuracy,precision,recall,f1_score,roc_auc
+gradient_boosting,0.874,0.785,0.6427,0.7068,0.9265
+random_forest,0.8124,0.5671,0.8703,0.6867,0.9133
+decision_tree,0.8019,0.5518,0.8586,0.6718,0.8977
+logistic_regression,0.8058,0.5593,0.8401,0.6715,0.9034

@@ -1,0 +1,41 @@
+=== CLASSIFICATION REPORT (DATA TEST) ===
+
+--- logistic_regression ---
+              precision    recall  f1-score   support
+
+   <=50K (0)     0.9415    0.7953    0.8622     12435
+    >50K (1)     0.5593    0.8401    0.6715      3846
+
+    accuracy                         0.8058     16281
+   macro avg     0.7504    0.8177    0.7669     16281
+weighted avg     0.8512    0.8058    0.8172     16281
+
+--- decision_tree ---
+              precision    recall  f1-score   support
+
+   <=50K (0)     0.9472    0.7843    0.8581     12435
+    >50K (1)     0.5518    0.8586    0.6718      3846
+
+    accuracy                         0.8019     16281
+   macro avg     0.7495    0.8214    0.7650     16281
+weighted avg     0.8538    0.8019    0.8141     16281
+
+--- random_forest ---
+              precision    recall  f1-score   support
+
+   <=50K (0)     0.9519    0.7945    0.8661     12435
+    >50K (1)     0.5671    0.8703    0.6867      3846
+
+    accuracy                         0.8124     16281
+   macro avg     0.7595    0.8324    0.7764     16281
+weighted avg     0.8610    0.8124    0.8237     16281
+
+--- gradient_boosting ---
+              precision    recall  f1-score   support
+
+   <=50K (0)     0.8954    0.9456    0.9198     12435
+    >50K (1)     0.7850    0.6427    0.7068      3846
+
+    accuracy                         0.8740     16281
+   macro avg     0.8402    0.7942    0.8133     16281
+weighted avg     0.8693    0.8740    0.8695     16281
