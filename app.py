@@ -149,27 +149,35 @@ def inject_custom_css() -> None:
                 font-weight: 600;
             }
 
-            /* SEMUA selectbox (sidebar & halaman utama) seragam terang dengan teks hitam pekat */
-            [data-testid="stSelectbox"] div[data-baseweb="select"],
-            [data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+            /* Samakan semua selectbox persis seperti kotak input angka (terang bersih + teks hitam pekat) */
+            [data-testid="stSelectbox"] > div > div,
+            [data-testid="stSelectbox"] [data-baseweb="select"],
+            [data-testid="stSelectbox"] [data-baseweb="select"] > div,
             [data-baseweb="select"] > div {
-                background: linear-gradient(180deg, #ffffff 0%, #f4fbf8 100%) !important;
                 background-color: #ffffff !important;
-                border: 1px solid rgba(5, 150, 105, 0.38) !important;
-                border-radius: 10px !important;
+                background-image: none !important;
+                border: 1px solid rgba(15, 23, 42, 0.18) !important;
+                border-radius: 8px !important;
                 color: #0f172a !important;
+                box-shadow: none !important;
+            }
+
+            [data-testid="stSelectbox"] [data-baseweb="select"] > div:hover,
+            [data-baseweb="select"] > div:hover {
+                border-color: #059669 !important;
             }
 
             [data-testid="stSelectbox"] *,
             [data-baseweb="select"] * {
                 color: #0f172a !important;
                 -webkit-text-fill-color: #0f172a !important;
+                font-weight: 500;
             }
 
             [data-testid="stSelectbox"] svg,
             [data-baseweb="select"] svg {
-                fill: #047857 !important;
-                color: #047857 !important;
+                fill: #0f172a !important;
+                color: #0f172a !important;
             }
 
             /* Menu opsi dropdown yang terbuka */
@@ -177,8 +185,8 @@ def inject_custom_css() -> None:
             [data-baseweb="popover"] ul,
             [data-baseweb="popover"] [role="listbox"] {
                 background-color: #ffffff !important;
-                border: 1px solid rgba(5, 150, 105, 0.32) !important;
-                border-radius: 10px !important;
+                border: 1px solid rgba(15, 23, 42, 0.16) !important;
+                border-radius: 8px !important;
             }
 
             [data-baseweb="popover"] [role="option"] {
@@ -189,41 +197,40 @@ def inject_custom_css() -> None:
 
             [data-baseweb="popover"] [role="option"]:hover,
             [data-baseweb="popover"] [aria-selected="true"] {
-                background: linear-gradient(90deg, #d1fae5 0%, #fef3c7 100%) !important;
+                background-color: #ecfdf5 !important;
                 color: #064e3b !important;
                 -webkit-text-fill-color: #064e3b !important;
             }
 
-            /* SEMUA number input seragam terang dengan teks hitam pekat */
-            [data-testid="stNumberInput"] > div,
+            /* Number input terang bersih */
             [data-testid="stNumberInput"] > div > div,
             [data-testid="stNumberInput"] [data-baseweb="input"] {
-                background: linear-gradient(180deg, #ffffff 0%, #f4fbf8 100%) !important;
                 background-color: #ffffff !important;
-                border: 1px solid rgba(5, 150, 105, 0.38) !important;
-                border-radius: 10px !important;
+                border: 1px solid rgba(15, 23, 42, 0.18) !important;
+                border-radius: 8px !important;
             }
 
             [data-testid="stNumberInput"] input {
-                background-color: transparent !important;
+                background-color: #ffffff !important;
                 color: #0f172a !important;
                 -webkit-text-fill-color: #0f172a !important;
-                font-weight: 600;
+                font-weight: 500;
             }
 
             [data-testid="stNumberInput"] button {
-                background-color: #ecfdf5 !important;
-                color: #047857 !important;
-                border-left: 1px solid rgba(5, 150, 105, 0.25) !important;
+                background-color: #f8fafc !important;
+                color: #0f172a !important;
+                border-left: 1px solid rgba(15, 23, 42, 0.14) !important;
             }
 
             [data-testid="stNumberInput"] button:hover {
-                background-color: #d1fae5 !important;
+                background-color: #ecfdf5 !important;
+                color: #047857 !important;
             }
 
             [data-testid="stNumberInput"] button svg {
-                fill: #047857 !important;
-                color: #047857 !important;
+                fill: #0f172a !important;
+                color: #0f172a !important;
             }
 
             /* Slider di sidebar */
