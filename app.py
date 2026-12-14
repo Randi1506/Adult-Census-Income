@@ -93,67 +93,137 @@ def inject_custom_css() -> None:
     st.markdown(
         """
         <style>
-            /* Gradasi latar utama cerah & bersih */
+            /* Latar belakang utama dengan gradasi mint -> sky-teal -> warm amber */
             [data-testid="stAppViewContainer"] {
                 background:
-                    radial-gradient(circle at 10% 8%, rgba(16, 185, 129, 0.18) 0%, transparent 42%),
-                    radial-gradient(circle at 92% 12%, rgba(245, 158, 11, 0.18) 0%, transparent 42%),
-                    linear-gradient(135deg, #ecfdf5 0%, #f4fbf8 52%, #fffbeb 100%);
+                    radial-gradient(circle at 8% 10%, rgba(16, 185, 129, 0.22) 0%, transparent 42%),
+                    radial-gradient(circle at 92% 14%, rgba(245, 158, 11, 0.22) 0%, transparent 42%),
+                    radial-gradient(circle at 50% 95%, rgba(13, 148, 136, 0.14) 0%, transparent 48%),
+                    linear-gradient(135deg, #ecfdf5 0%, #f2fbf8 48%, #fffbeb 100%);
                 color: #0f172a;
             }
 
             [data-testid="stHeader"] {
-                background: rgba(244, 251, 248, 0.78);
+                background: linear-gradient(90deg, rgba(236, 253, 245, 0.80) 0%, rgba(255, 251, 235, 0.80) 100%);
                 backdrop-filter: blur(8px);
             }
 
-            /* Gradasi sidebar cerah dengan kontras teks yang jelas */
+            /* Sidebar gradasi emerald-mint ke warm sand */
             [data-testid="stSidebar"] {
-                background: linear-gradient(180deg, #d8f3e6 0%, #eaf6f0 52%, #fdf3d7 100%);
-                border-right: 1px solid rgba(15, 23, 42, 0.10);
+                background: linear-gradient(180deg, #d1fae5 0%, #e7f6f0 52%, #fef3c7 100%);
+                border-right: 1px solid rgba(5, 150, 105, 0.22);
             }
 
             [data-testid="stSidebar"] * {
                 color: #0f172a;
             }
 
+            /* Tombol navigasi sidebar */
             [data-testid="stSidebar"] .stButton > button {
-                background-color: rgba(255, 255, 255, 0.78) !important;
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(240, 253, 250, 0.85) 100%) !important;
                 color: #0f172a !important;
-                border: 1px solid rgba(15, 23, 42, 0.14) !important;
+                border: 1px solid rgba(13, 148, 136, 0.25) !important;
+                border-radius: 10px !important;
                 font-weight: 500;
+                box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
             }
 
             [data-testid="stSidebar"] .stButton > button:hover {
-                background-color: #ffffff !important;
+                background: linear-gradient(180deg, #ffffff 0%, #d1fae5 100%) !important;
                 color: #047857 !important;
                 border-color: #059669 !important;
             }
 
             [data-testid="stSidebar"] .stButton > button[kind="primary"],
             [data-testid="stSidebar"] .stButton > button[kind="primary"]:hover {
-                background: linear-gradient(120deg, #059669 0%, #0d9488 100%) !important;
+                background: linear-gradient(120deg, #047857 0%, #0d9488 60%, #d97706 100%) !important;
                 color: #ffffff !important;
-                border-color: #047857 !important;
+                border-color: rgba(255, 255, 255, 0.55) !important;
                 font-weight: 600;
+                box-shadow: 0 6px 14px rgba(5, 150, 105, 0.22);
             }
 
-            /* Banner hero gradasi Emerald -> Teal -> Amber */
+            /* Dropdown selectbox (Model Klasifikasi, Preset, & input kategori) */
+            [data-baseweb="select"] > div {
+                background: linear-gradient(180deg, #ffffff 0%, #f0fdf9 100%) !important;
+                border: 1px solid rgba(5, 150, 105, 0.35) !important;
+                border-radius: 10px !important;
+                color: #064e3b !important;
+                box-shadow: 0 2px 8px rgba(5, 150, 105, 0.06);
+            }
+
+            [data-baseweb="select"] span {
+                color: #064e3b !important;
+                font-weight: 500;
+            }
+
+            [data-baseweb="select"] svg {
+                fill: #047857 !important;
+            }
+
+            /* Menu opsi dropdown yang terbuka */
+            [data-baseweb="popover"] [role="listbox"] {
+                background: linear-gradient(180deg, #ffffff 0%, #f0fdf9 100%) !important;
+                border: 1px solid rgba(5, 150, 105, 0.30) !important;
+                border-radius: 10px !important;
+            }
+
+            [data-baseweb="popover"] [role="option"] {
+                color: #0f172a !important;
+            }
+
+            [data-baseweb="popover"] [role="option"]:hover,
+            [data-baseweb="popover"] [aria-selected="true"] {
+                background: linear-gradient(90deg, #d1fae5 0%, #fef3c7 100%) !important;
+                color: #064e3b !important;
+            }
+
+            /* Input angka agar rapi & serasi */
+            [data-testid="stNumberInput"] [data-baseweb="input"] {
+                background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+                border: 1px solid rgba(13, 148, 136, 0.30) !important;
+                border-radius: 10px !important;
+            }
+
+            [data-testid="stNumberInput"] input {
+                color: #0f172a !important;
+                font-weight: 500;
+            }
+
+            [data-testid="stNumberInput"] button {
+                background-color: #ecfdf5 !important;
+                color: #047857 !important;
+                border-color: rgba(13, 148, 136, 0.22) !important;
+            }
+
+            [data-testid="stNumberInput"] button:hover {
+                background-color: #d1fae5 !important;
+                color: #064e3b !important;
+            }
+
+            /* Slider di sidebar */
+            [data-testid="stSidebar"] [data-testid="stSlider"] [role="slider"] {
+                background-color: #059669 !important;
+                border-color: #ffffff !important;
+            }
+
+            /* Banner hero gradasi Emerald -> Teal -> Amber Gold */
             .hero-banner {
                 background:
-                    radial-gradient(circle at 92% 20%, rgba(254, 240, 138, 0.25) 0%, transparent 42%),
-                    linear-gradient(120deg, #047857 0%, #0d9488 55%, #d97706 100%);
-                border: 1px solid rgba(255, 255, 255, 0.45);
-                padding: 1.75rem 2.1rem;
+                    radial-gradient(circle at 12% 20%, rgba(167, 243, 208, 0.26) 0%, transparent 40%),
+                    radial-gradient(circle at 92% 80%, rgba(253, 230, 138, 0.30) 0%, transparent 45%),
+                    linear-gradient(115deg, #047857 0%, #0d9488 52%, #d97706 100%);
+                border: 1px solid rgba(255, 255, 255, 0.55);
+                padding: 1.8rem 2.15rem;
                 border-radius: 16px;
                 color: #ffffff;
                 margin-bottom: 0.85rem;
-                box-shadow: 0 10px 24px rgba(13, 148, 136, 0.18);
+                box-shadow: 0 12px 28px rgba(13, 148, 136, 0.20);
             }
             .hero-tag {
                 display: inline-block;
-                background: rgba(255, 255, 255, 0.20);
-                border: 1px solid rgba(255, 255, 255, 0.45);
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0%, rgba(254, 240, 138, 0.30) 100%);
+                border: 1px solid rgba(255, 255, 255, 0.50);
                 color: #ffffff;
                 font-size: 0.75rem;
                 font-weight: 700;
@@ -164,7 +234,7 @@ def inject_custom_css() -> None:
             }
             .hero-banner h1 {
                 margin: 0 0 0.45rem 0;
-                font-size: 2.05rem;
+                font-size: 2.08rem;
                 font-weight: 700;
                 color: #ffffff;
             }
@@ -181,13 +251,13 @@ def inject_custom_css() -> None:
                 padding-left: 0.2rem;
             }
 
-            /* Kartu KPI */
+            /* Kartu KPI dengan gradasi lembut */
             [data-testid="stMetric"] {
-                background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(236, 253, 245, 0.88) 100%);
-                border: 1px solid rgba(16, 185, 129, 0.22);
-                border-radius: 13px;
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(236, 253, 245, 0.88) 100%);
+                border: 1px solid rgba(16, 185, 129, 0.24);
+                border-radius: 14px;
                 padding: 0.95rem 1.1rem;
-                box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+                box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
             }
             [data-testid="stMetricLabel"] {
                 color: #475569;
@@ -198,12 +268,18 @@ def inject_custom_css() -> None:
 
             /* Kartu alur proyek */
             .info-card {
-                background: linear-gradient(150deg, rgba(255, 255, 255, 0.95) 0%, rgba(209, 250, 229, 0.50) 65%, rgba(254, 243, 199, 0.50) 100%);
-                border: 1px solid rgba(13, 148, 136, 0.24);
-                border-radius: 13px;
+                background: linear-gradient(150deg, rgba(255, 255, 255, 0.95) 0%, rgba(209, 250, 229, 0.55) 65%, rgba(254, 243, 199, 0.55) 100%);
+                border: 1px solid rgba(13, 148, 136, 0.26);
+                border-radius: 14px;
                 padding: 1.05rem 1.2rem;
                 height: 100%;
-                box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+                box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+                transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            }
+            .info-card:hover {
+                transform: translateY(-2px);
+                border-color: #059669;
+                box-shadow: 0 10px 22px rgba(5, 150, 105, 0.14);
             }
             .info-card h4 {
                 margin: 0 0 0.45rem 0;
@@ -219,12 +295,13 @@ def inject_custom_css() -> None:
 
             /* Kotak tantangan dataset */
             .alert-box {
-                background: linear-gradient(110deg, rgba(254, 243, 199, 0.92) 0%, rgba(255, 251, 235, 0.92) 55%, rgba(236, 253, 245, 0.85) 100%);
-                border: 1px solid rgba(217, 119, 6, 0.32);
+                background: linear-gradient(110deg, rgba(254, 243, 199, 0.92) 0%, rgba(255, 251, 235, 0.92) 52%, rgba(236, 253, 245, 0.85) 100%);
+                border: 1px solid rgba(217, 119, 6, 0.34);
                 border-left: 5px solid #d97706;
-                border-radius: 13px;
+                border-radius: 14px;
                 padding: 1.15rem 1.4rem;
                 margin: 1rem 0 1.45rem 0;
+                box-shadow: 0 6px 18px rgba(217, 119, 6, 0.09);
             }
             .alert-box .alert-title {
                 font-size: 0.78rem;
@@ -241,15 +318,24 @@ def inject_custom_css() -> None:
                 line-height: 1.55;
             }
 
+            /* Expander */
+            [data-testid="stExpander"] {
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.93) 0%, rgba(240, 253, 250, 0.86) 100%);
+                border: 1px solid rgba(13, 148, 136, 0.24);
+                border-radius: 13px;
+            }
+
             /* Tombol aksi utama di halaman */
             .stButton > button[kind="primary"] {
-                background: linear-gradient(120deg, #059669 0%, #0d9488 100%) !important;
-                border: 1px solid #047857 !important;
+                background: linear-gradient(120deg, #047857 0%, #0d9488 60%, #d97706 100%) !important;
+                border: 1px solid rgba(255, 255, 255, 0.45) !important;
                 color: #ffffff !important;
                 font-weight: 600;
+                border-radius: 10px !important;
+                box-shadow: 0 6px 16px rgba(13, 148, 136, 0.22);
             }
             .stButton > button[kind="primary"]:hover {
-                background: linear-gradient(120deg, #047857 0%, #0f766e 100%) !important;
+                filter: brightness(1.06);
                 color: #ffffff !important;
             }
 
@@ -257,7 +343,7 @@ def inject_custom_css() -> None:
             .sidebar-footer {
                 margin-top: 1.5rem;
                 padding-top: 1rem;
-                border-top: 1px solid rgba(15, 23, 42, 0.14);
+                border-top: 1px solid rgba(5, 150, 105, 0.24);
                 font-size: 0.82rem;
                 color: #334155;
                 line-height: 1.45;
