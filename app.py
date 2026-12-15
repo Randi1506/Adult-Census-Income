@@ -103,33 +103,10 @@ def inject_custom_css() -> None:
             }
 
             [data-testid="stHeader"] {
-                background: linear-gradient(90deg, rgba(236, 253, 245, 0.88) 0%, rgba(255, 251, 235, 0.88) 100%);
+                background: linear-gradient(90deg, rgba(236, 253, 245, 0.85) 0%, rgba(255, 251, 235, 0.85) 100%);
                 backdrop-filter: blur(8px);
             }
-
-            /* Tombol buka/tutup sidebar agar jelas di desktop & mobile */
-            [data-testid="stSidebarCollapsedControl"],
-            [data-testid="stSidebarCollapsedControl"] button,
-            [data-testid="stHeader"] button {
-                background-color: rgba(255, 255, 255, 0.95) !important;
-                color: #0f172a !important;
-                border: 1px solid rgba(5, 150, 105, 0.42) !important;
-                border-radius: 10px !important;
-                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.10);
-            }
-
-            [data-testid="stSidebarCollapsedControl"] *,
-            [data-testid="stHeader"] button * {
-                color: #0f172a !important;
-                -webkit-text-fill-color: #0f172a !important;
-                fill: #0f172a !important;
-            }
-
-            [data-testid="stSidebarCollapsedControl"] svg,
-            [data-testid="stHeader"] button svg {
-                stroke: #0f172a !important;
-                fill: #0f172a !important;
-            }
+            
 
             /* Label widget & teks umum hitam pekat */
             [data-testid="stWidgetLabel"] p,
