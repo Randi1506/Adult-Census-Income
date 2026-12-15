@@ -102,7 +102,7 @@ def inject_custom_css() -> None:
                 color: #0f172a !important;
             }
 
-            /* Navbar / header atas: bersih tanpa kotak persegi mencolok, ikon jelas */
+            /* Navbar / header atas: bersih tanpa kotak hijau */
             [data-testid="stHeader"] {
                 background: linear-gradient(90deg, rgba(209, 250, 229, 0.88) 0%, rgba(240, 253, 250, 0.88) 52%, rgba(254, 243, 199, 0.88) 100%) !important;
                 backdrop-filter: blur(8px);
@@ -116,21 +116,30 @@ def inject_custom_css() -> None:
                 -webkit-text-fill-color: #047857 !important;
             }
 
-            [data-testid="stHeader"] button {
+            /* Tombol titik tiga (main menu) & toolbar agar tampil polos sebagai ikon, bukan kotak hijau */
+            [data-testid="stMainMenu"],
+            [data-testid="stMainMenu"] button,
+            [data-testid="stToolbar"] button,
+            [data-testid="stHeader"] [data-testid="stToolbar"] button {
                 background: transparent !important;
+                background-color: transparent !important;
                 border: none !important;
                 box-shadow: none !important;
                 color: #047857 !important;
             }
 
-            [data-testid="stHeader"] button:hover {
+            [data-testid="stMainMenu"] button:hover,
+            [data-testid="stToolbar"] button:hover {
                 background: rgba(5, 150, 105, 0.10) !important;
                 border-radius: 8px !important;
             }
 
+            [data-testid="stMainMenu"] svg,
+            [data-testid="stMainMenu"] path,
+            [data-testid="stToolbar"] svg,
+            [data-testid="stToolbar"] path,
             [data-testid="stHeader"] svg,
-            [data-testid="stHeader"] button svg,
-            [data-testid="stHeader"] button path {
+            [data-testid="stHeader"] path {
                 fill: #047857 !important;
                 stroke: #047857 !important;
                 color: #047857 !important;
@@ -140,11 +149,17 @@ def inject_custom_css() -> None:
             [data-testid="stSidebarCollapsedControl"],
             [data-testid="stSidebarCollapsedControl"] button,
             [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button {
-                background: rgba(255, 255, 255, 0.90) !important;
+                background: transparent !important;
+                background-color: transparent !important;
                 color: #047857 !important;
-                border: 1px solid rgba(5, 150, 105, 0.35) !important;
-                border-radius: 10px !important;
-                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+
+            [data-testid="stSidebarCollapsedControl"] button:hover,
+            [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button:hover {
+                background: rgba(5, 150, 105, 0.12) !important;
+                border-radius: 8px !important;
             }
 
             [data-testid="stSidebarCollapsedControl"] *,
