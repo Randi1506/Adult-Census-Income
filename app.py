@@ -102,25 +102,16 @@ def inject_custom_css() -> None:
                 color: #0f172a !important;
             }
 
-            /* Navbar / header atas: bersih tanpa kotak hijau */
+            /* Navbar / header atas: bersih & transparan di tombol ikon */
             [data-testid="stHeader"] {
                 background: linear-gradient(90deg, rgba(209, 250, 229, 0.88) 0%, rgba(240, 253, 250, 0.88) 52%, rgba(254, 243, 199, 0.88) 100%) !important;
                 backdrop-filter: blur(8px);
                 border-bottom: 1px solid rgba(5, 150, 105, 0.14);
             }
 
-            [data-testid="stHeader"] a,
-            [data-testid="stHeader"] span,
-            [data-testid="stHeader"] div {
-                color: #047857 !important;
-                -webkit-text-fill-color: #047857 !important;
-            }
-
-            /* Tombol titik tiga (main menu) & toolbar agar tampil polos sebagai ikon, bukan kotak hijau */
-            [data-testid="stMainMenu"],
+            [data-testid="stHeader"] button,
             [data-testid="stMainMenu"] button,
-            [data-testid="stToolbar"] button,
-            [data-testid="stHeader"] [data-testid="stToolbar"] button {
+            [data-testid="stToolbar"] button {
                 background: transparent !important;
                 background-color: transparent !important;
                 border: none !important;
@@ -128,53 +119,26 @@ def inject_custom_css() -> None:
                 color: #047857 !important;
             }
 
+            [data-testid="stHeader"] button:hover,
             [data-testid="stMainMenu"] button:hover,
             [data-testid="stToolbar"] button:hover {
                 background: rgba(5, 150, 105, 0.10) !important;
                 border-radius: 8px !important;
             }
 
-            [data-testid="stMainMenu"] svg,
-            [data-testid="stMainMenu"] path,
-            [data-testid="stToolbar"] svg,
-            [data-testid="stToolbar"] path,
-            [data-testid="stHeader"] svg,
-            [data-testid="stHeader"] path {
-                fill: #047857 !important;
-                stroke: #047857 !important;
-                color: #047857 !important;
-            }
-
             /* Panah pengatur sidebar (buka saat collapsed & tutup di dalam sidebar) */
             [data-testid="stSidebarCollapsedControl"],
             [data-testid="stSidebarCollapsedControl"] button,
             [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button {
-                background: transparent !important;
-                background-color: transparent !important;
+                background: rgba(255, 255, 255, 0.90) !important;
                 color: #047857 !important;
-                border: none !important;
-                box-shadow: none !important;
-            }
-
-            [data-testid="stSidebarCollapsedControl"] button:hover,
-            [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button:hover {
-                background: rgba(5, 150, 105, 0.12) !important;
-                border-radius: 8px !important;
-            }
-
-            [data-testid="stSidebarCollapsedControl"] *,
-            [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] * {
-                color: #047857 !important;
-                -webkit-text-fill-color: #047857 !important;
-                fill: #047857 !important;
+                border: 1px solid rgba(5, 150, 105, 0.35) !important;
+                border-radius: 10px !important;
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
             }
 
             [data-testid="stSidebarCollapsedControl"] svg,
-            [data-testid="stSidebarCollapsedControl"] path,
-            [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] svg,
-            [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] path {
-                fill: #047857 !important;
-                stroke: #047857 !important;
+            [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] svg {
                 color: #047857 !important;
             }
 
