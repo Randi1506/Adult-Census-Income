@@ -102,11 +102,11 @@ def inject_custom_css() -> None:
                 color: #0f172a !important;
             }
 
-            /* Navbar / header atas dengan warna icon yang cocok & jelas */
+            /* Navbar / header atas: bersih tanpa kotak persegi mencolok, ikon jelas */
             [data-testid="stHeader"] {
-                background: linear-gradient(90deg, rgba(209, 250, 229, 0.90) 0%, rgba(240, 253, 250, 0.90) 52%, rgba(254, 243, 199, 0.90) 100%) !important;
+                background: linear-gradient(90deg, rgba(209, 250, 229, 0.88) 0%, rgba(240, 253, 250, 0.88) 52%, rgba(254, 243, 199, 0.88) 100%) !important;
                 backdrop-filter: blur(8px);
-                border-bottom: 1px solid rgba(5, 150, 105, 0.16);
+                border-bottom: 1px solid rgba(5, 150, 105, 0.14);
             }
 
             [data-testid="stHeader"] a,
@@ -117,16 +117,15 @@ def inject_custom_css() -> None:
             }
 
             [data-testid="stHeader"] button {
-                background-color: rgba(255, 255, 255, 0.92) !important;
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
                 color: #047857 !important;
-                border: 1px solid rgba(5, 150, 105, 0.35) !important;
-                border-radius: 10px !important;
             }
 
             [data-testid="stHeader"] button:hover {
-                background-color: #ecfdf5 !important;
-                color: #064e3b !important;
-                border-color: #059669 !important;
+                background: rgba(5, 150, 105, 0.10) !important;
+                border-radius: 8px !important;
             }
 
             [data-testid="stHeader"] svg,
@@ -141,18 +140,11 @@ def inject_custom_css() -> None:
             [data-testid="stSidebarCollapsedControl"],
             [data-testid="stSidebarCollapsedControl"] button,
             [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button {
-                background: linear-gradient(135deg, #ffffff 0%, #d1fae5 100%) !important;
+                background: rgba(255, 255, 255, 0.90) !important;
                 color: #047857 !important;
-                border: 1.5px solid #059669 !important;
+                border: 1px solid rgba(5, 150, 105, 0.35) !important;
                 border-radius: 10px !important;
-                box-shadow: 0 3px 10px rgba(5, 150, 105, 0.18) !important;
-            }
-
-            [data-testid="stSidebarCollapsedControl"]:hover,
-            [data-testid="stSidebarCollapsedControl"] button:hover,
-            [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button:hover {
-                background: linear-gradient(135deg, #d1fae5 0%, #fef3c7 100%) !important;
-                border-color: #047857 !important;
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
             }
 
             [data-testid="stSidebarCollapsedControl"] *,
