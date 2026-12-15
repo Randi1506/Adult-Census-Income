@@ -102,11 +102,74 @@ def inject_custom_css() -> None:
                 color: #0f172a !important;
             }
 
+            /* Navbar / header atas dengan warna icon yang cocok & jelas */
             [data-testid="stHeader"] {
-                background: linear-gradient(90deg, rgba(236, 253, 245, 0.85) 0%, rgba(255, 251, 235, 0.85) 100%);
+                background: linear-gradient(90deg, rgba(209, 250, 229, 0.90) 0%, rgba(240, 253, 250, 0.90) 52%, rgba(254, 243, 199, 0.90) 100%) !important;
                 backdrop-filter: blur(8px);
+                border-bottom: 1px solid rgba(5, 150, 105, 0.16);
             }
-            
+
+            [data-testid="stHeader"] a,
+            [data-testid="stHeader"] span,
+            [data-testid="stHeader"] div {
+                color: #047857 !important;
+                -webkit-text-fill-color: #047857 !important;
+            }
+
+            [data-testid="stHeader"] button {
+                background-color: rgba(255, 255, 255, 0.92) !important;
+                color: #047857 !important;
+                border: 1px solid rgba(5, 150, 105, 0.35) !important;
+                border-radius: 10px !important;
+            }
+
+            [data-testid="stHeader"] button:hover {
+                background-color: #ecfdf5 !important;
+                color: #064e3b !important;
+                border-color: #059669 !important;
+            }
+
+            [data-testid="stHeader"] svg,
+            [data-testid="stHeader"] button svg,
+            [data-testid="stHeader"] button path {
+                fill: #047857 !important;
+                stroke: #047857 !important;
+                color: #047857 !important;
+            }
+
+            /* Panah pengatur sidebar (buka saat collapsed & tutup di dalam sidebar) */
+            [data-testid="stSidebarCollapsedControl"],
+            [data-testid="stSidebarCollapsedControl"] button,
+            [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button {
+                background: linear-gradient(135deg, #ffffff 0%, #d1fae5 100%) !important;
+                color: #047857 !important;
+                border: 1.5px solid #059669 !important;
+                border-radius: 10px !important;
+                box-shadow: 0 3px 10px rgba(5, 150, 105, 0.18) !important;
+            }
+
+            [data-testid="stSidebarCollapsedControl"]:hover,
+            [data-testid="stSidebarCollapsedControl"] button:hover,
+            [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button:hover {
+                background: linear-gradient(135deg, #d1fae5 0%, #fef3c7 100%) !important;
+                border-color: #047857 !important;
+            }
+
+            [data-testid="stSidebarCollapsedControl"] *,
+            [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] * {
+                color: #047857 !important;
+                -webkit-text-fill-color: #047857 !important;
+                fill: #047857 !important;
+            }
+
+            [data-testid="stSidebarCollapsedControl"] svg,
+            [data-testid="stSidebarCollapsedControl"] path,
+            [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] svg,
+            [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] path {
+                fill: #047857 !important;
+                stroke: #047857 !important;
+                color: #047857 !important;
+            }
 
             /* Label widget & teks umum hitam pekat */
             [data-testid="stWidgetLabel"] p,
